@@ -1,0 +1,86 @@
+# Status
+
+Update this page in the same piece of work as any change. Dates are New York time.
+
+## Which repository is live
+
+**stinkmoon/ten-years-zoom, folder `site/`, branch `main`.** Not this one, not yet. Greg approved the switch on December 27, 2026, and it is under way. Don't publish anything in ten-years-zoom until it is done.
+
+`site/` here is an exact copy of the commit named in [LIVE-COMMIT.txt](LIVE-COMMIT.txt). To see whether it is still current, run `git ls-remote https://github.com/stinkmoon/ten-years-zoom.git main`: it should print the same commit. If not, run `sh tools/copy-from-live.sh`. To switch, see [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
+
+## Who does what
+
+- Greg decides. Nothing goes live without Greg's yes.
+- Claude publishes. Codex and other assistants prepare a branch and a draft pull request, and don't merge.
+- Codex keeps a work log in the shared folder Greg set up for Codex and Claude. If you can reach that folder, read the log before you start.
+
+## Under way in ten-years-zoom, not live
+
+- Branch `claude/project-thread-o3ouvp`: a shared link to a gallery, picture or day previews the right page.
+
+## The series, in the site's order
+
+| Series | Pictures | Words on its page |
+|---|---|---|
+| 10 Years | 2,163 | A short line. Greg will write the statement |
+| Steps of the Post Office | 85 | "Statement coming soon." |
+| Nobody Shoots Film This Way | 8 | A short line |
+| Counter Portraits | 410 | Statement, and a link to a 2017 article |
+| It Was What It Was: Sunsets in Venice | 11 | "Statement coming soon." |
+| Check Ins | 242 | A short text |
+| Still lifes | 24, eight of them also in For the Eye | None |
+| For the Eye | 8 | Statement, and a text for each picture except THIMK |
+| Kobe | 15 | None |
+| Removed Vantage Point | 24 | A short line |
+| Good Trees | 33 | Statement |
+
+3,015 pictures, counting the shared eight once. 10 Years runs from October 31, 2016 to December 21, 2026.
+
+## Waiting for Greg
+
+- A look in Safari and on a real iPhone at everything that went live on December 27, 2026. All of it was tested in Chromium only.
+- Statements for 10 Years, Steps of the Post Office and Sunsets in Venice.
+- Exact years for Good Trees.
+- Greg's word on the dates of six For the Eye pictures: Bubble Wrap Braille, Candy Button Braille, Nail Braille, Adderall Superman, Dorsal Simultanagnosia and Full Circle. Change none of them without it.
+- Whether to take down the old public test pages in ten-years-zoom.
+- Whether to delete eight picture files nothing uses: the single halves of the two sets of two, named in [CODE-MAP.md](CODE-MAP.md).
+
+## Known and left as is
+
+Greg knows these from the audit of December 27, 2026 and hasn't asked for a change. Don't build them unasked.
+
+- A wrong web address shows the opening picture without a word.
+- With scripts turned off, the real site is a blank page.
+- If GitHub is slow, the screen can stay white for up to 8 seconds.
+- Steps of the Post Office and Good Trees have no web address of their own yet.
+- No share picture or site map for search engines.
+- On phones 320 wide the day controls sit a little left of center. The Series list scrolls by 2 pixels at 360 by 640.
+
+Found since, and not raised with Greg yet: a wrong part after the `#` in an address shows the whole wall without a word.
+
+## What changed
+
+| Date | Change | Commit in ten-years-zoom |
+|---|---|---|
+| 2026-12-27 21:28 | For the Eye: the braille turns into words | `4d4f2bf` |
+| 2026-12-27 19:28 | Good Trees: Greg's statement on the series page | `1c68724` |
+| 2026-12-27 18:50 | For the Eye picture statements and the audit fixes, on the live site | `1b24108` |
+| 2026-12-27 18:36 | Huggie: always both parts together | `7b0b96a` |
+| 2026-12-27 18:34 | Dorsal Simultanagnosia: always both parts together | `03ee314` |
+| 2026-12-27 14:02 | One order everywhere, and the years on the whole wall | `d995595` |
+| 2026-12-27 13:53 | Add Good Trees, the eleventh series, with a motion that grows into a grid | `9613ee1` |
+| 2026-12-27 13:41 | Hang the Venice sunsets in the dark, under a sky that moves | `557cbfa` |
+| 2026-12-27 13:11 | Series list: years under each title, latest first | `18f078f` |
+| 2026-12-27 10:12 | Keep pictures whole when the wall takes them over from a page | `7c35d5c` |
+| 2026-12-27 01:32 | Say "Statement coming soon." on the Steps of the Post Office page | `f29761b` |
+| 2026-12-27 01:20 | Add Steps of the Post Office, with its own staircase motion | `4b53abb` |
+| 2026-12-25 11:21 | Quieter scrolling on the six smaller series pages | `8978052` |
+| 2026-12-25 07:59 | Line up the columns of 10 Years and Counter Portraits, with a short last row | `442f209` |
+| 2026-12-25 07:53 | Open Check Ins as equal rows, 22 by 11, so that its columns line up | `80f3ac0` |
+| 2026-12-25 06:26 | Keep the photo count right after the last word of each series name in the menu | `a8a2802` |
+| 2026-12-25 05:22 | Let Safari's toolbar on iPhone follow the page color instead of the opening layer | `eb5b195` |
+| 2026-12-25 04:47 | Let each series and the About page keep its own web address | `cb0608a` |
+| 2026-12-25 04:40 | Give the large 10 Years copies the same colors as the smaller ones (sRGB) | `8bdfbec` |
+| 2026-12-25 04:37 | Show the day in hand in 10 Years larger, from 720 pixel copies | `02bf992` |
+| 2026-12-25 04:31 | Add the year to the copyright line | `7efb3bd` |
+| 2026-12-25 04:27 | Add the launch copy of the site | `95079ec` |

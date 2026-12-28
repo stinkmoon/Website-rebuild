@@ -1,0 +1,56 @@
+<!-- Example copy. Greg's email and phone are taken out. NEVER paste this file into liveBooks: contact details would vanish from the site. -->
+<div id="gd-cover" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:2147483000;"></div>
+<script>
+// Shows the new site on every page. To go back to the old site, delete this block and publish.
+(function () {
+  var HOME = 'https://stinkmoon.github.io/ten-years-zoom/site/';
+  var CONTACT = '(email and phone, kept only in liveBooks)';
+  // Places with a page of their own here, and its address. Add a line only for a page that exists in liveBooks.
+  var PAGES = {
+    'opening': '/',
+    'wall': '/photographs',
+    'page-still-lifes': '/photographs/older-work',
+    'page-counter-portraits': '/photographs/counter-portraits',
+    'page-kobe': '/photographs/kobe',
+    'page-removed-vantage-point': '/photographs/removed-vantage-point',
+    'page-for-the-eye': '/photographs/for-the-eye',
+    'page-sunsets-in-venice': '/photographs/it-was-what-it-was-sunsets-in-venice',
+    'page-nobody-shoots-film-this-way': '/photographs/nobody-shoots-film-this-way',
+    'page-ten-years': '/photographs/10-years',
+    'page-check-ins': '/photographs/check-ins',
+    'about': '/about'
+  };
+  // Other addresses that lead to one of them.
+  var ALSO = { '/photographs/current-work': 'page-still-lifes', '/info': 'about', '/extra-info': 'about', '/contact': 'about' };
+  var cover = document.getElementById('gd-cover');
+  // If the new site can't be reached, uncover the old page.
+  function giveUp() { if (cover && cover.parentNode) { cover.parentNode.removeChild(cover); } }
+  if (window.gdStarted || !window.fetch || !('noModule' in document.createElement('script'))) { giveUp(); return; }
+  window.gdStarted = true;
+  var late = setTimeout(giveUp, 8000);
+  function full(u) { return /^(#|[a-z]+:|\/\/)/i.test(u) ? u : HOME + u; }
+  fetch(HOME + 'index.html').then(function (r) {
+    if (!r.ok) { throw new Error('HTTP ' + r.status); }
+    return r.text();
+  }).then(function (html) {
+    html = html.replace(/<meta name="robots"[^>]*>\s*/, '')
+      .replace('<p>Brooklyn, New York</p>', CONTACT + '<p>Brooklyn, New York</p>')
+      .replace(/ srcset="([^"]+)"/g, function (m, list) {
+        return ' srcset="' + list.split(/,\s*/).map(full).join(', ') + '"';
+      }).replace(/ (src|href)="([^"]+)"/g, function (m, name, u) {
+        return ' ' + name + '="' + full(u) + '"';
+      }).replace(/<img /g, '<img crossorigin="anonymous" ');
+    var root = /^\/preview(\/|$)/.test(location.pathname) ? '/preview' : '';
+    var path = location.pathname.slice(root.length).replace(/\/+$/, '') || '/', name = ALSO[path], k;
+    for (k in PAGES) { if (PAGES[k] === path) { name = k; } }
+    if (!name) { name = 'opening'; history.replaceState(null, '', root + '/' + location.hash); }
+    window.gdPaths = { root: root, pages: PAGES, also: ALSO };
+    // Each page names its own address, for search engines.
+    html = html.replace(/(<link rel="canonical" href="https:\/\/www\.gregorydiamondphotography\.com)\/"/, '$1' + PAGES[name] + '"');
+    clearTimeout(late);
+    document.open();
+    document.write(html);
+    document.close();
+  })['catch'](function () { clearTimeout(late); giveUp(); });
+})();
+</script>

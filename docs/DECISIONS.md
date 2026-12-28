@@ -1,0 +1,32 @@
+# What Greg decided
+
+Words in quotation marks are Greg's. Don't "fix" anything on this page. The newest decision wins; add new ones with a date.
+
+## The whole site
+
+- An artist's portfolio: no services. Greg stays on liveBooks.
+- This repository is the home base (December 27, 2026): "Make it so any ai platform can easily understand it and work with it." So the live site runs from it, and it is public.
+- It opens on Blueberreyes alone, then the 10 Years grid. 10 Years must stay first in `ORDER`, because its days close round the opening picture.
+- One order everywhere, set by hand (December 27, 2026): "The main wall should also include the dates, and should share the order used in the series list page." Dates there are years only.
+- Some pictures wait until their gallery is opened, so that every row on the wall is full.
+- Pictures fade in on the smaller series pages only, not in the big series or the Index.
+- White everywhere, except the turquoise opening, the blue About page, the dark Venice sunsets, and the ground behind single opened pictures.
+- Helvetica Neue where the visitor's device has it, a similar font elsewhere.
+- On the opening and the wall, every full-screen layer, the top bar and the menu are `position: absolute`, not `fixed`. With `fixed`, a color strip stayed behind Safari's toolbar on Greg's iPhone. (On ordinary pages the bar is sticky and the menu fixed. That is fine.)
+
+## Sets of two (December 27, 2026)
+
+"Dorsal Simultanagnosia should always be shown with both parts together. Viewers should never be looking at one part of it by itself. They come as a set." The same goes for the purple gloves, titled Huggie on the site: "They also come as a set of two." Each is one joined picture, in every view and version.
+
+## Series by series
+
+- **10 Years.** White background, never black. Days Greg wasn't there are left out, with no blank squares. Nothing cropped or straightened. New pictures once a month. The statement is still to come, in Greg's own words; don't draft it. Greg took 13 dates out; don't put them back: 2016-11-02, 2017-08-10, 2021-09-30, 2024-06-07, 2025-03-16, 2025-03-21, 2025-03-26, 2025-03-31, 2025-06-23, 2025-06-29, 2026-04-24, 2026-06-07, 2026-08-28.
+- **Steps of the Post Office.** "In my opinion this series is about people, not pigeons." Film only, no color digital pictures. "Apart from removing black borders, I don’t really want to crop or trim any of the images." A grid from outside, one single line inside, all pictures square and the same size. Summer of 2021.
+- **Counter Portraits.** Finished: 410 pictures, 2017 to 2021. The link to the 2017 B&H article belongs on its page, "not next to the series name on the series list".
+- **It Was What It Was: Sunsets in Venice.** Dark, with a moving gradient from the sunsets' own colors, which reverses when you leave.
+- **Check Ins.** All 242 pictures, in the camera's own versions for now. An asterisk marks days with more than one. Its text names no employer. Don't add a name, there or here.
+- **Still lifes.** The name stays "at least for now". Its 24 pictures include the eight of For the Eye, which are counted once in the site total.
+- **For the Eye.** The statement and the texts for single pictures are exact sentences from Greg's thesis. Each message stands there in braille and turns into words only when the visitor asks (December 27, 2026): "It should feel like the viewer is getting a tiny reward." THIMK has no text, because the thesis doesn't mention it. Only the later Bubble Wrap Braille is shown. The braille in the plates stays exactly as it is.
+- **Dead Meds.** Leave the caption's spelling "perscription" as it is unless Greg says otherwise.
+- **Good Trees.** "Keep these borders": film edges and their lettering stay. "Start with the palms." Scan 375 stands before 119, with Greg's yes. "I don't like seeing the final formation as a tree. It should end up as a formal grid." On the years: "For now, use 2003-2023." Keep the line breaks in the statement.
+- "Statement coming soon." stays on the pages that show it until Greg has a statement for them.
