@@ -7,7 +7,7 @@ const GIVE = 170;                             // how long a dot gives way under 
 
 function grains(line, svg, p, dyes) {
   const at = line.getBoundingClientRect(), size = parseFloat(getComputedStyle(p).fontSize), padX = 16, padY = size, dpr = Math.min(devicePixelRatio || 1, 2);
-  const w = at.width + padX * 2, h = at.height + padY * 2, ox = at.left - padX, oy = at.top - padY;
+  const ox = Math.floor(at.left - padX), oy = Math.floor(at.top + scrollY - padY) - scrollY, w = Math.ceil(at.right + padX - ox), h = Math.ceil(at.bottom + padY - oy);          // from a whole pixel of the page on, so that nothing is resampled
   const sheet = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr); const x = c.getContext('2d'); x.scale(dpr, dpr); return [c, x]; };
 
   // where the dots are
@@ -19,7 +19,8 @@ function grains(line, svg, p, dyes) {
   const style = getComputedStyle(p), font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, letters = [], range = document.createRange(), text = p.firstChild;
   const [probe, ink] = sheet(); ink.font = font; const up = ink.measureText('H').fontBoundingBoxAscent;
   [...text.data].forEach((c, i) => { if (!c.trim()) return; range.setStart(text, i); range.setEnd(text, i + 1); const r = range.getBoundingClientRect(); letters.push({ c, x: r.left - ox, y: r.top - oy, w: r.width, h: r.height, end: 0 }); });
-  letters.forEach(l => ink.fillText(l.c, l.x, l.y + up));
+  // Chrome, on Android too, sets a line of type on a whole pixel. Letters drawn between two pixels would hop when the page's own text takes their place. Safari has no userAgentData, and keeps the place it measured.
+  letters.forEach(l => { l.base = 'userAgentData' in navigator ? Math.round(l.y + up) : l.y + up; ink.fillText(l.c, l.x, l.base); });
   const px = ink.getImageData(0, 0, probe.width, probe.height), step = Math.max(1.7, size * .058), all = [];
   letters.forEach((l, i) => {
     for (let row = 0, y = l.y; y < l.y + l.h; y += step * .87, row++) for (let x = l.x + (row % 2) * step / 2; x < l.x + l.w; x += step) {
@@ -37,7 +38,7 @@ function grains(line, svg, p, dyes) {
   }
   letters.forEach(l => end = Math.max(end, l.end + 180));
 
-  const [canvas, c] = sheet(); canvas.style.cssText = `left:${-padX}px;top:${-padY}px;width:${w}px;height:${h}px`; line.append(canvas);
+  const [canvas, c] = sheet(); canvas.style.cssText = `left:${ox - at.left}px;top:${oy - at.top}px;width:${w}px;height:${h}px`; line.append(canvas);
   const disc = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }, dye = (d, k) => `rgb(${d.map((v, i) => Math.round(mix(v, INK[i], k)))})`;
   const draw = t => {
     c.clearRect(0, 0, w, h);
@@ -53,7 +54,7 @@ function grains(line, svg, p, dyes) {
       c.fillStyle = dye(g.d.dye, clamp((m - .62) / .38)); disc(mix(g.sx, g.x, e) + away * g.side, mix(g.sy, g.y, e) + away * g.lift, mix(g.r, step * .6, e) * (1 - set * .7));
     }
     c.fillStyle = dye(INK, 1); c.font = font;
-    for (const l of letters) { const a = clamp((t - l.end + 90) / 240); if (a) { c.globalAlpha = a; c.fillText(l.c, l.x, l.y + up); } }
+    for (const l of letters) { const a = clamp((t - l.end + 90) / 240); if (a) { c.globalAlpha = a; c.fillText(l.c, l.x, l.base); } }
     c.globalAlpha = 1;
   };
   return { canvas, draw, end };
