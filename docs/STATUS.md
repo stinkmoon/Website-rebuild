@@ -54,10 +54,10 @@ Greg knows these from the audit of December 27, 2026 and hasn't asked for a chan
 - With scripts turned off, the real site is a blank page.
 - If GitHub is slow, the screen can stay white for up to 8 seconds.
 - Steps of the Post Office and Good Trees have no web address of their own yet.
-- No share picture or site map for search engines.
+- No share picture, except a trial on the Kobe page. The site map that liveBooks makes leaves out some pages.
 - On phones 320 wide the day controls sit a little left of center. The Series list scrolls by 2 pixels at 360 by 640.
 
-Found since, and not raised with Greg yet: a wrong part after the `#` in an address shows the whole wall without a word.
+Found since the audit: a wrong part after the `#` in an address shows the whole wall without a word.
 
 ## What changed
 

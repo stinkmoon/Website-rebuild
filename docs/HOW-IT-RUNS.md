@@ -5,7 +5,7 @@
 1. **liveBooks** is Greg's web host and owns the address. A block of code in its site-wide footer shows on every page.
 2. That block fetches `site/index.html` from this repository's GitHub Pages and shows it in place of the old liveBooks page. Its line `var HOME = 'https://stinkmoon.github.io/Website-rebuild/site/';` decides where the site comes from. The capital W matters: GitHub answers "not found" to a small one.
 3. GitHub Pages serves what is on `main`. **A push to `site/` there is live in one or two minutes**; browsers may keep old files up to 10 minutes. There is no other step.
-4. If GitHub can't be reached within 8 seconds, the old liveBooks page shows.
+4. If GitHub can't be reached within 8 seconds, the old liveBooks page shows. If GitHub answers later than that, the new site still takes its place.
 
 [livebooks-footer-block-WITHOUT-CONTACT.txt](livebooks-footer-block-WITHOUT-CONTACT.txt) is a copy of the block for reading only. Greg's contact lines are taken out, so never paste it into liveBooks.
 
@@ -20,25 +20,33 @@ On a local copy or on GitHub, series addresses look like `#page-kobe` instead.
 
 ## Publishing
 
-After Greg's yes, on your own machine:
+After Greg's yes, on your own machine, with your branch already on GitHub:
 
-```
-git switch main
-git pull --ff-only
-git merge --squash YOUR-BRANCH
-git commit
-git push
-```
+1. `git config user.email` must print a no-reply address. If it prints anything else, or nothing, set your tool's own no-reply address first.
+2. Put the change on `main` as one commit, so that one `git revert` undoes it:
 
-One commit for each change, so that one `git revert` undoes it. Push the update of the guides together with it. Then close the pull request, if there is one, and check the real address.
+   ```
+   git fetch origin
+   git switch main
+   git merge --ff-only origin/main
+   git merge --squash origin/YOUR-BRANCH
+   git commit -m "What changed, in one plain sentence"
+   node tools/check.mjs
+   git push origin main
+   ```
+
+   If the check finds something, don't push.
+3. Wait two minutes and check the real address.
+4. Bring the guides up to date in a second commit: a row under "What changed" in [STATUS.md](STATUS.md) with the short hash of the commit you just pushed, and [DECISIONS.md](DECISIONS.md) if Greg decided something. Push that too.
+5. Close the pull request, if there is one, and delete your branch on GitHub: `git push origin --delete YOUR-BRANCH`. Then the branches there are always the work still under way.
 
 **Don't use GitHub's merge button** until Greg has turned on "Keep my email addresses private" (GitHub, profile picture, Settings, Emails). Without it, the button writes the address of Greg's GitHub account into the public history, and that can't be changed later.
 
 ## Undo
 
 - **One change:** find its commit in the first table under "What changed" in [STATUS.md](STATUS.md). On a new branch from `main`, run `git revert` with that commit, check it, show Greg, and publish it like any other change. The newest change reverts cleanly; older ones often conflict with what came after. Then run `git revert --abort`, and tell Greg what else is involved.
-- **A change from before the move** (the second table there)**:** its commit is in ten-years-zoom, so `git revert` doesn't know it here. From the top folder here, use `git -C path/to/ten-years-zoom diff --binary COMMIT~1 COMMIT -- site | git apply -R`. If git says the patch doesn't apply, later changes are in the way: tell Greg.
-- **The move to this repository:** in the footer block, put back the line `var HOME = 'https://stinkmoon.github.io/ten-years-zoom/site/';`, as described under "Changing the footer block". The site then shows what ten-years-zoom holds, which is how it was on December 27, 2026.
+- **A change from before the move** (the second table there)**:** its commit is in ten-years-zoom, so `git revert` doesn't know it here. On a new branch from `main`, in the top folder, run `git -C path/to/ten-years-zoom diff --binary COMMIT~1 COMMIT -- site | git apply -R`. If git says the patch doesn't apply, nothing was changed and later changes are in the way: tell Greg. If it applies, check it, show Greg, and publish it like any other change.
+- **The move to this repository:** in the footer block, put back the line `var HOME = 'https://stinkmoon.github.io/ten-years-zoom/site/';`, as described under "Changing the footer block". The site then shows what ten-years-zoom holds, which is how it was on December 27, 2026, at 10:06 PM. Changes made here since then are gone from view.
 - **The whole new site:** delete the footer block and click Publish. The old liveBooks pages come back. Copy the block somewhere safe first, because it holds the contact lines.
 
 ## Changing the footer block

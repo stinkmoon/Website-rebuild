@@ -24,9 +24,9 @@ Words in quotation marks are Greg's. Don't "fix" anything on this page. The newe
 - **Steps of the Post Office.** "In my opinion this series is about people, not pigeons." Film only, no color digital pictures. "Apart from removing black borders, I don’t really want to crop or trim any of the images." A grid from outside, one single line inside, all pictures square and the same size. Summer of 2021.
 - **Counter Portraits.** Finished: 410 pictures, 2017 to 2021. The link to the 2017 B&H article belongs on its page, "not next to the series name on the series list".
 - **It Was What It Was: Sunsets in Venice.** Dark, with a moving gradient from the sunsets' own colors, which reverses when you leave.
-- **Check Ins.** All 242 pictures, in the camera's own versions for now. An asterisk marks days with more than one. Its text names no employer. Don't add a name, there or here.
+- **Check Ins.** All 242 pictures, in the camera's own versions for now. An asterisk marks days with more than one. Add no names of people or businesses to its text.
 - **Still lifes.** The name stays "at least for now". Its 24 pictures include the eight of For the Eye, which are counted once in the site total.
 - **For the Eye.** The statement and the texts for single pictures are exact sentences from Greg's thesis. Each message stands there in braille and turns into words only when the visitor asks (December 27, 2026): "It should feel like the viewer is getting a tiny reward." THIMK has no text, because the thesis doesn't mention it. Only the later Bubble Wrap Braille is shown. The braille in the plates stays exactly as it is.
-- **Dead Meds.** Leave the caption's spelling "perscription" as it is unless Greg says otherwise.
+- **Dead Meds.** The caption stays letter for letter as it is, unless Greg says otherwise.
 - **Good Trees.** "Keep these borders": film edges and their lettering stay. "Start with the palms." Scan 375 stands before 119, with Greg's yes. "I don't like seeing the final formation as a tree. It should end up as a formal grid." Its page is a formal grid too, 11 rows of three from edge to edge on a computer (December 27, 2026): "the images could be aligned better." On the years: "For now, use 2003-2023." Keep the line breaks in the statement.
 - "Statement coming soon." stays on the pages that show it until Greg has a statement for them.

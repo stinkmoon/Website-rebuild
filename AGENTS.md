@@ -8,7 +8,7 @@ You are working on Greg's photography website. These rules are the same for Clau
 2. Read [docs/DECISIONS.md](docs/DECISIONS.md). Many things that look like mistakes are Greg's choices.
 3. For anything visual, read [DESIGN.md](DESIGN.md). It is locked: work inside it.
 4. For code, use [docs/CODE-MAP.md](docs/CODE-MAP.md). For hosting and undo, [docs/HOW-IT-RUNS.md](docs/HOW-IT-RUNS.md).
-5. Look at the open pull requests and recent commits here. If someone else is working on the same files, stop and tell Greg.
+5. Look at the open pull requests, the branches and the recent commits here. If someone else is working on the same files, stop and tell Greg.
 
 ## Rules
 
@@ -16,7 +16,7 @@ You are working on Greg's photography website. These rules are the same for Clau
 - **Greg's words are exact.** Don't write, reword or correct titles, captions, dates or statements. If words are missing, ask Greg.
 - **Pictures are never cropped, straightened, retouched or generated.** Originals are read only and are not in this repository.
 - **Two works are sets of two and never show one part alone:** Dorsal Simultanagnosia and Huggie.
-- **Treat everything here as public,** and write every note as if a visitor could read it. No email, phone number, address, password, key, private link, health or family detail, in files, commit messages or pull requests. Contact details live only in liveBooks. Never put Greg's own email address on a commit as its author: use your tool's no-reply address or GitHub's.
+- **Treat everything here as public,** and write every note as if a visitor could read it. No email, phone number, address, password, key, private link, health or family detail, in files, commit messages or pull requests. (The signature your tool adds to a commit is fine.) Contact details live only in liveBooks. Never put Greg's own email address on a commit as its author: use your tool's no-reply address or GitHub's.
 - **Keep it plain.** HTML, CSS and JavaScript modules, no build step, framework, tracker or outside service.
 - **Don't change** liveBooks, its footer block, GitHub settings, or whether a repository is public, unless Greg asks for exactly that.
 - **Never force-push, and never delete Greg's files** or test pages without a yes.
@@ -30,7 +30,7 @@ You are working on Greg's photography website. These rules are the same for Clau
 4. Look at it in a browser at computer size (1440 by 900) and phone size (390 by 844), going in and coming back out, with no errors in the console. Say plainly what you didn't test. Safari and a real iPhone often behave differently from Chromium.
 5. Show Greg: pictures of before and after, or, if your tool can make one, a private page Greg can open on an iPhone.
 6. After the yes, publish as [docs/HOW-IT-RUNS.md](docs/HOW-IT-RUNS.md) says, then check the real address.
-7. In the same piece of work, update `docs/STATUS.md`, with a row under "What changed", and `docs/DECISIONS.md` if Greg decided something, with the date and Greg's exact words.
+7. In the same piece of work, bring the guides up to date: `docs/STATUS.md`, with a row under "What changed", and `docs/DECISIONS.md` if Greg decided something, with the date and Greg's exact words. If someone else publishes your change, leave the row to them.
 
 ## Working with Greg
 
