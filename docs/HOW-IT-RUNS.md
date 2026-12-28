@@ -5,7 +5,7 @@
 1. **liveBooks** is Greg's web host and owns the address. A block of code in its site-wide footer shows on every page.
 2. That block fetches `site/index.html` from this repository's GitHub Pages and shows it in place of the old liveBooks page. Its line `var HOME = 'https://stinkmoon.github.io/Website-rebuild/site/';` decides where the site comes from. The capital W matters: GitHub answers "not found" to a small one.
 3. GitHub Pages serves what is on `main`. **A push to `site/` there is live in one or two minutes**; browsers may keep old files up to 10 minutes. There is no other step.
-4. If GitHub can't be reached within 8 seconds, the old liveBooks page shows. If GitHub answers later than that, the new site still takes its place.
+4. If GitHub can't be reached within 8 seconds, the old liveBooks page shows. If GitHub answers later than that, the new site still takes its place. Some networks block GitHub's address; visitors there always get the old page.
 
 [livebooks-footer-block-WITHOUT-CONTACT.txt](livebooks-footer-block-WITHOUT-CONTACT.txt) is a copy of the block for reading only. Greg's contact lines are taken out, so never paste it into liveBooks.
 
@@ -18,13 +18,22 @@ The block also:
 
 On a local copy or on GitHub, series addresses look like `#page-kobe` instead.
 
+## A second copy, not in use yet
+
+For visitors on networks that block GitHub, Cloudflare Pages has kept a second copy of `site/` since December 28, 2026. No visitor gets it yet. Its own address can be blocked in the same way, so it first needs an address on Greg's domain, and only liveBooks can add that. After that the footer block has to be changed to use it, and that needs Greg's yes.
+
+- It follows `main` by itself: a push updates both copies, and there is nothing extra to do. On GitHub each commit has a check named "Cloudflare Pages" that says whether it worked.
+- Every branch you push gets a public web address there too, shown with that check. So a branch here is never private.
+- Please don't set up another copy or another workaround. [STATUS.md](STATUS.md) says how it stands.
+
 ## The pictures in shared links
 
 When someone sends a link to a gallery, the message shows one of its pictures and its name. Message apps don't run the site's code, so both come from liveBooks:
 
 - Each gallery page in liveBooks, and Home, has an HTML block with one line: `<meta property="og:image" content="https://stinkmoon.github.io/gallery-link-pictures/kobe.jpg">`, with that page's own file name.
 - The name is the page's own title, or the Facebook title under SEO & Sharing.
-- The repository [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) picks a new random picture for each gallery once a day, early in the morning, from the live site's files. The front page keeps Blueberreyes. A picture named in its `leave-out.txt` is never picked.
+- The repository [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) picks a new random picture for each gallery once a day, from the live site's files. The front page keeps Blueberreyes. A picture named in its `leave-out.txt` is never picked.
+- GitHub can start such a daily job late, or not at all. So it tries six times a day, from 3:23 AM to 1:23 PM New York time (an hour later in summer), and stops at once when that day's pictures are up. If no try starts, the last pictures stay.
 
 A new series needs a page in liveBooks with such a block, a line in the `PAGES` list of the footer block, and a look at `list.mjs` in that repository. Never rename that repository or make it private: the links would lose their pictures. To undo, delete those HTML blocks in liveBooks and publish; that is Greg's to decide.
 

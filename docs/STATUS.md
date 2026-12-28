@@ -16,7 +16,8 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 
 ## Under way, not live
 
-Nothing.
+- **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
+- **The daily pictures in shared links** haven't yet been seen to change by themselves. On the first morning, December 28, 2026, GitHub didn't start the job, so it was run by hand. Now it tries six times a day.
 
 ## The series, in the site's order
 
@@ -38,7 +39,7 @@ Nothing.
 
 ## Waiting for Greg
 
-- A look in Safari and on a real iPhone at everything that went live on December 27, 2026. All of it was tested in Chromium only.
+- A look at the real address in Safari and on a real iPhone, at everything that went live on December 27 and 28, 2026. Most of it was tested in Chromium only, and nothing on a real Android phone.
 - Statements for 10 Years, Steps of the Post Office and Sunsets in Venice.
 - Exact years for Good Trees.
 - Greg's word on the dates of six For the Eye pictures: Bubble Wrap Braille, Candy Button Braille, Nail Braille, Adderall Superman, Dorsal Simultanagnosia and Full Circle. Change none of them without it.
@@ -66,6 +67,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 |---|---|---|
 | 2026-12-28 12:49 | For the Eye: the translated words no longer hop by up to a pixel in Chrome when the motion ends. Both text effects were tried in Roboto; the film title needed no change | `4d54f42` |
 | 2026-12-28 10:13 | Nobody Shoots Film This Way: its title turns to film on the way from the Series list into the gallery, and again from the gallery to the list | `b315e9d` |
+| 2026-12-28 09:31 | The job that picks the pictures for shared links tries six times a day instead of once | None: `e49732a` in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
 | 2026-12-27 22:51 | Links to a gallery show one of its pictures, a new random one each day, and the name of the series. The front page shows Blueberreyes. Good Trees and Steps of the Post Office have their own addresses | None: in liveBooks, and in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
 | 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | `3cc9146` |
 | 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |
