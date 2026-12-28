@@ -1,7 +1,7 @@
 // Checks the site without a browser. Needs Node 18 or newer, nothing to install.
 //   node tools/check.mjs                              the site in this repository
 //   node tools/check.mjs path/to/another/site         a copy of the site somewhere else
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdtempSync, cpSync, rmSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve, relative, sep } from 'node:path';
@@ -84,9 +84,9 @@ if (!problems.length) {
   const long = [...page.matchAll(/<section class="long"[^>]*data-series="([^"]+)"/g)].map(m => m[1]), as = ORDER.filter(s => long.includes(s));
   if (long.join() !== as.join()) bad(`index.html lists ${long.join(', ')} at the foot of the Index; in ORDER (js/layout.js) they come as ${as.join(', ')}`);
   // Rows set by hand must have a place for every picture of their series.
-  const rows = [...(/const ROWS = \{(.*?)\n\};/s.exec(readFileSync(join(SITE, 'js/pages.js'), 'utf8'))?.[1] || '').matchAll(/(?:'([\w-]+)'|\[TREES\]): \[([\d, ]+)\]/g)];
-  if (!rows.length) bad('ROWS in js/pages.js looks different now, so this check cannot read it. Bring tools/check.mjs in step');
-  for (const m of rows) { const { name: title, count } = nameOf(m[1] || 'good-trees'), places = m[2].split(',').reduce((n, v) => n + +v, 0); if (places !== count) bad(`ROWS in js/pages.js has ${places} places for ${title}, which has ${count} pictures`); }
+  const written = /const ROWS = \{(.*?)\n\};/s.exec(readFileSync(join(SITE, 'js/pages.js'), 'utf8'))?.[1] || '', rows = [...written.matchAll(/(?:'([\w-]+)'|\[TREES\]): (?:\[([\d, ]+)\]|Array\((\d+)\)\.fill\((\d+)\)),/g)];
+  if (!rows.length || rows.length !== written.trim().split('\n').length) bad('ROWS in js/pages.js looks different now, so this check cannot read all of it. Bring tools/check.mjs in step');
+  for (const m of rows) { const { name: title, count } = nameOf(m[1] || 'good-trees'), places = m[2] ? m[2].split(',').reduce((n, v) => n + +v, 0) : m[3] * m[4]; if (places !== count) bad(`ROWS in js/pages.js has ${places} places for ${title}, which has ${count} pictures`); }
 }
 // 5. Nothing private: email addresses, phone links, phone numbers, keys.
 for (const f of text) {
@@ -101,5 +101,16 @@ for (const f of text.filter(f => f.startsWith(TOP) && f.endsWith('.md'))) for (c
 const gb = walk(SITE).reduce((n, f) => n + statSync(f).size, 0) / 1e9; console.log(`site/ is ${gb.toFixed(2)} GB`);
 if (gb > .85) bad('site/ is close to the 1 GB limit of GitHub Pages');
 
+// 8. Commits that are not on main yet carry a no-reply address. Once they are pushed, the address in them is public for good.
+let note = '';
+try {
+  const git = (...a) => execFileSync('git', ['-C', TOP, ...a], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(), fine = a => /no-?reply/i.test(a);
+  if (git('rev-parse', '--show-toplevel') === realpathSync(TOP).split(sep).join('/')) {
+    for (const line of git('log', '--format=%h %ae %ce', 'origin/main..HEAD').split('\n').filter(Boolean)) { const [commit, by, put] = line.split(' '); if (!fine(by) || !fine(put)) bad(`commit ${commit} carries an address that is not a no-reply one, and pushing it makes that address public for good. Set your tool's own with "git config user.email", then make the commit again: git commit --amend --reset-author`); }
+    let me = ''; try { me = git('config', 'user.email'); } catch {}
+    if (!fine(me)) note = '\nBefore you commit here: git would sign with an address that is not a no-reply one. Set your tool\'s own first, in this folder: git config user.email';
+  }
+} catch {}      // no git, or a copy without its history: nothing to look at
+
 if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ` + problems.slice(0, 40).join('\n- ')); process.exit(1); }
-console.log('\nAll checks passed. This does not replace looking at the site in a browser.'); process.exit(0);
+console.log(`${note}\nAll checks passed. This does not replace looking at the site in a browser.`); process.exit(0);
