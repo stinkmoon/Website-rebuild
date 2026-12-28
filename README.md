@@ -2,8 +2,7 @@
 
 The home base for the code of https://www.gregorydiamondphotography.com : eleven series of photographs on one zoomable wall. It is written so that a person, or any AI assistant, can open it and know what to do.
 
-> ## Not switched over yet
-> **Changing this repository does not change the live site.** The live site still runs from the `site/` folder of [stinkmoon/ten-years-zoom](https://github.com/stinkmoon/ten-years-zoom/tree/main/site), branch `main`, and that is the one true copy until the switch, which Greg approved on December 27, 2026 and which is under way. Make website changes there until then. What is here is an exact copy, plus these guides. See [docs/STATUS.md](docs/STATUS.md).
+> **This is the live website.** What is in `site/` on the branch `main` shows on Greg's site one or two minutes after a push. Work on a branch, and show Greg before anything goes live.
 
 ## Where to go
 

@@ -4,9 +4,9 @@ Update this page in the same piece of work as any change. Dates are New York tim
 
 ## Which repository is live
 
-**stinkmoon/ten-years-zoom, folder `site/`, branch `main`.** Not this one, not yet. Greg approved the switch on December 27, 2026, and it is under way. Don't publish anything in ten-years-zoom until it is done.
+**This one: the folder `site/` on the branch `main`,** since December 27, 2026, 10:06 PM New York time.
 
-`site/` here is an exact copy of the commit named in [LIVE-COMMIT.txt](LIVE-COMMIT.txt). To see whether it is still current, run `git ls-remote https://github.com/stinkmoon/ten-years-zoom.git main`: it should print the same commit. If not, run `sh tools/copy-from-live.sh`. To switch, see [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
+Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stinkmoon/ten-years-zoom). That repository stays online and public: it is the way back, and old test pages use its files. A change to the site made there doesn't show.
 
 ## Who does what
 
@@ -14,9 +14,9 @@ Update this page in the same piece of work as any change. Dates are New York tim
 - Claude publishes. Codex and other assistants prepare a branch and a draft pull request, and don't merge.
 - Codex keeps a work log in the shared folder Greg set up for Codex and Claude. If you can reach that folder, read the log before you start.
 
-## Under way in ten-years-zoom, not live
+## Under way, not live
 
-- Branch `claude/project-thread-o3ouvp`: a shared link to a gallery, picture or day previews the right page.
+- A shared link to a gallery, picture or day previews the right page. Made before the move, in ten-years-zoom on the branch `claude/project-thread-o3ouvp`. It still has to come over here.
 
 ## The series, in the site's order
 
@@ -43,6 +43,7 @@ Update this page in the same piece of work as any change. Dates are New York tim
 - Exact years for Good Trees.
 - Greg's word on the dates of six For the Eye pictures: Bubble Wrap Braille, Candy Button Braille, Nail Braille, Adderall Superman, Dorsal Simultanagnosia and Full Circle. Change none of them without it.
 - Whether to take down the old public test pages in ten-years-zoom.
+- On GitHub: profile picture, Settings, Emails, "Keep my email addresses private". Until it is on, don't use GitHub's merge button here. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) says why.
 - Whether to delete eight picture files nothing uses: the single halves of the two sets of two, named in [CODE-MAP.md](CODE-MAP.md).
 
 ## Known and left as is
@@ -59,6 +60,14 @@ Greg knows these from the audit of December 27, 2026 and hasn't asked for a chan
 Found since, and not raised with Greg yet: a wrong part after the `#` in an address shows the whole wall without a word.
 
 ## What changed
+
+Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
+
+| Date | Change | Commit here |
+|---|---|---|
+| 2026-12-27 22:06 | The live site moved to this repository. Pictures, words and code stayed the same | None: one line in liveBooks |
+
+Before the move:
 
 | Date | Change | Commit in ten-years-zoom |
 |---|---|---|

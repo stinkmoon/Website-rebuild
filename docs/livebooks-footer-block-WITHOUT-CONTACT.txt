@@ -3,7 +3,7 @@
 <script>
 // Shows the new site on every page. To go back to the old site, delete this block and publish.
 (function () {
-  var HOME = 'https://stinkmoon.github.io/ten-years-zoom/site/';
+  var HOME = 'https://stinkmoon.github.io/Website-rebuild/site/';
   var CONTACT = '(email and phone, kept only in liveBooks)';
   // Places with a page of their own here, and its address. Add a line only for a page that exists in liveBooks.
   var PAGES = {

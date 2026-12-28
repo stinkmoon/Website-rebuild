@@ -1,6 +1,6 @@
 // Checks the site without a browser. Needs Node 18 or newer, nothing to install.
 //   node tools/check.mjs                              the site in this repository
-//   node tools/check.mjs path/to/ten-years-zoom/site  a copy of the site somewhere else
+//   node tools/check.mjs path/to/another/site         a copy of the site somewhere else
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
