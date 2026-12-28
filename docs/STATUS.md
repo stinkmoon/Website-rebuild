@@ -16,7 +16,8 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 
 ## Under way, not live
 
-- A shared link to a gallery, picture or day previews the right page. Made before the move, in ten-years-zoom on the branch `claude/project-thread-o3ouvp`. It still has to come over here.
+- A shared link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`), so its preview is that series' page. On the branch `claude/link-pictures`, tested in Chromium, waiting for Greg's yes.
+- A picture in the preview of a gallery link, a random one that changes daily (Greg's choice, December 27, 2026). Not built here yet; a trial on the Kobe page comes first.
 
 ## The series, in the site's order
 
