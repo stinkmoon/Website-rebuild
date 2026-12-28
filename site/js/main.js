@@ -1,6 +1,7 @@
 // Addresses, the words round the pictures, the menu, and the moves between the wall and the ordinary pages.
 import { daily } from './data.js';
 import { Wall, FONT } from './wall.js';
+import { createFilmTransition } from './film-transition.js';
 import { Time } from './time.js';
 import { isDaily, starred, clock, dayLabel, dayAddress, gridOf, findDay } from './days.js';
 import { stats, seed, want, pump, tick } from './tiles.js';
@@ -109,8 +110,9 @@ const wall = new Wall({
     rooms, name: pictureName, rect: () => openingBox(),
     words: c => { root.classList.toggle('tenth', !!c); if (c) for (const k in c) strip.style.setProperty('--' + k, c[k] + 'px'); },      // under the wall, or in its tenth place
     size: () => { chrome(wall.S); ring.hidden = true; },
-    go: (s, on) => { chrome(s, on); if (s.lv !== 'day') time.pause(); },
+    go: (s, on) => { chrome(s, on); filmTitle.at(s); if (s.lv !== 'day') time.pause(); },
     moved: (s, how) => {
+      filmTitle.at(s);
       if (how === 'day') { time.arrived(Math.round(s.pos)); if (time.playing) return; nameDay(); clearTimeout(dayTimer); dayTimer = setTimeout(() => wall.S === s && view === 'wall' && wall.end == null && swap(address(s)), 260); return; }
       if (view !== 'wall') return; how === 'in' ? push(address(s)) : how === 'back' ? up(address(s)) : swap(address(s));
     },
@@ -200,7 +202,7 @@ function leaveWall() { if (calm.matches) return; views.wall.classList.add('leavi
 
 let picked = null;                            // a picture that was clicked on a page or in the index: it travels to the wall
 function route() {
-  closeMenu(); canonical(); const r = parse(here()), was = view, s = wall.S; settled();
+  closeMenu(); canonical(); const r = parse(here()), was = view, s = wall.S; filmTitle.route(r); settled();
   if (r.view !== 'wall') {
     if (r.view === 'opening') return toOpening(was);
     const from = was === 'wall' && r.view === 'page' && s.lv !== 'wall' && slugOf(s) === r.slug ? lift(r.slug, s.lv === 'pic' ? indexOf(s) : 0) : null; show(r.view, r); if (from) toPage(from); first = false; return;
@@ -303,7 +305,7 @@ function fitMenu() {
 }
 const below = () => { menu.classList.toggle('longer', menu.scrollHeight - menu.clientHeight - menu.scrollTop > 18); menu.classList.toggle('scrolled', menu.scrollTop > 2); };
 menu.addEventListener('scroll', below, { passive: true }); addEventListener('resize', fitMenu);
-menuButton.addEventListener('click', () => { if (!menu.hidden) return closeMenu(); menu.hidden = false; menu.scrollTop = 0; fitMenu(); root.classList.add('menu-open'); menuButton.setAttribute('aria-expanded', 'true'); menuButton.textContent = 'Close'; });
+menuButton.addEventListener('click', e => { if (!menu.hidden) return closeMenu(); menu.hidden = false; menu.scrollTop = 0; fitMenu(); root.classList.add('menu-open'); menuButton.setAttribute('aria-expanded', 'true'); menuButton.textContent = 'Close'; filmTitle.returnToList(e); });
 document.addEventListener('pointerdown', e => { if (!menu.hidden && !e.target.closest('#menu, .top')) closeMenu(); }, true);
 menu.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#menu, .menu-button')) closeMenu(); });
 menu.addEventListener('click', e => { if (!e.target.closest('a')) closeMenu(); });
@@ -318,10 +320,11 @@ document.addEventListener('keydown', e => {
   const at = e.target.closest?.('a, button, input, select, textarea'), press = e.key === 'Enter' || e.key === ' '; if (at && (press || !at.matches('a, button'))) return;
   if (!wall.key(e.key)) return; e.preventDefault(); if (wall.mark) $('.field').focus({ preventScroll: true }); wall.ask();      // the ring is the wall's own: Enter must open what it stands round
 });
+const filmTitle = createFilmTransition({ wall, menu, calm, isWall: () => view === 'wall' });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'), h = a && nameOfLink(a); if (!h || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return; clicked = true;
   const pic = a.querySelector('img') || a.closest('tr')?.querySelector('.thumb i') || (a.matches('.shot') ? a : null); if (pic && view !== 'wall') { const r = parse(h); if (r.view === 'wall') { if (pic.tagName === 'IMG' && pic.closest('.row, .work')) seed(short(pic.getAttribute('src')), pic); picked = { slug: r.slug, box: pic.getBoundingClientRect() }; if (pic.closest('.grids')) picked = null; } }
-  e.preventDefault(); go(h);
+  e.preventDefault(); filmTitle.start(a, h, e); go(h);
 });
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
