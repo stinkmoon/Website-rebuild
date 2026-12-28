@@ -64,6 +64,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-28 10:13 | Nobody Shoots Film This Way: its title turns to film on the way from the Series list into the gallery, and again from the gallery to the list | `b315e9d` |
 | 2026-12-27 22:51 | Links to a gallery show one of its pictures, a new random one each day, and the name of the series. The front page shows Blueberreyes. Good Trees and Steps of the Post Office have their own addresses | None: in liveBooks, and in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
 | 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | `3cc9146` |
 | 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |

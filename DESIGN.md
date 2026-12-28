@@ -29,6 +29,7 @@ The values live in `:root` at the top of `site/css/site.css`. Use the names, not
 - **Behind a dark picture** `--ink`, `--soft` and `--count` turn light (`html.dark` in the CSS).
 - **The Venice sunsets** have a dark moving sky whose colors were measured in Greg's sunsets (`SKIES` in `site/js/dusk.js`). `WORDS` in the same file turns the words light and `--line` dark; `--sky` is `#9dbbf7` there.
 - **Behind one opened picture** (`TONES` in `site/js/hang.js`): chosen by hand for each picture of the six smaller series, `#121212` for Counter Portraits, white for 10 Years, Check Ins and Good Trees.
+- **The film** in the title of Nobody Shoots Film This Way has its own colors, a dark glossy face and a pale back, written out where it is drawn (`site/js/film.js`). Its letters keep the color of the title.
 
 ## Type
 
@@ -64,6 +65,7 @@ Motion shows where something went; it is never decoration. Going back runs the s
 
 - A picture travels from the wall to its page and back, as one object.
 - Three series move in their own way, because of what they are: Steps of the Post Office unrolls like a staircase into one line; Good Trees grows up and branches into a formal grid; the Venice sunsets turn the white site into night.
+- The title of Nobody Shoots Film This Way is a strip of film. Chosen in the Series list, it is pulled out letter by letter and leaves by the left edge; in its gallery the film slides in from the left and turns into the heading from the first letter to the last. Opening the list from that gallery turns the heading back into film from the last letter to the first, and builds the title in the list the same way. It plays nowhere else (`site/js/film-transition.js`).
 - On the For the Eye page the messages stand in braille. "Translate the braille" turns the dots into the words, in colors from the picture; "Back to the braille" runs it backwards (`site/js/braille.js`).
 - On the smaller series pages each picture fades in once, as it is first scrolled to. No other page does that.
 - Small arrivals that belong to the design: the opening picture and its words fade in, the titles in the Series list rise 14px into place, a page fades in. Don't add more.

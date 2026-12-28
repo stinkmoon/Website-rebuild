@@ -57,6 +57,7 @@ Greg's single line breaks (`\n`) show only on Good Trees, through the `good-tree
 | `index-view.js`, `frame.js` | The Index and its small preview |
 | `time.js`, `days.js` | Stepping through the days in 10 Years and Check Ins |
 | `stairs.js`, `dusk.js`, `trees.js` | Own motions of Steps of the Post Office, Sunsets in Venice, Good Trees |
+| `film-transition.js`, `film.js` | The title of Nobody Shoots Film This Way as a strip of film, between the Series list and its gallery. `FOLDS` in `film.js` has only this title's letters: a letter without a fold means no film. `film.js` is asked for by name, which the check can't see. The MIT notice in it stays word for word |
 
 ## Pictures
 
