@@ -33,7 +33,7 @@ The values live in `:root` at the top of `site/css/site.css`. Use the names, not
 
 ## Type
 
-One family: `"Helvetica Neue", Helvetica, Arial, sans-serif`, from the visitor's own device. No web font. Two weights: 400 to read, 500 to name things (700 only for the two small headings on About and the chosen year in the Index).
+One family: `"Helvetica Neue", Helvetica, Arial, sans-serif`, from the visitor's own device. No web font. So the letters differ: Helvetica Neue on Macs and iPhones, Arial on Windows computers, Roboto on Android phones. Two weights: 400 to read, 500 to name things (700 only for the two small headings on About and the chosen year in the Index).
 
 | Role | Size |
 |---|---|
@@ -69,6 +69,7 @@ Motion shows where something went; it is never decoration. Going back runs the s
 - On the For the Eye page the messages stand in braille. "Translate the braille" turns the dots into the words, in colors from the picture; "Back to the braille" runs it backwards (`site/js/braille.js`).
 - On the smaller series pages each picture fades in once, as it is first scrolled to. No other page does that.
 - Small arrivals that belong to the design: the opening picture and its words fade in, the titles in the Series list rise 14px into place, a page fades in. Don't add more.
+- **Every text effect works in Helvetica Neue, Arial and Roboto.** This is Greg's rule for the whole site. To keep it, an effect measures the letters as the visitor's device draws them, and never counts on the widths, the heights or the line breaks of one font, because some phones let people choose yet another. Before you show Greg, try it in all three, at both sizes. In a test you can switch the font with an `@font-face` named "Helvetica Neue" that loads Roboto, or Arimo, which has Arial's widths; both are free. Helvetica Neue itself is only on Macs and iPhones.
 - With Reduce Motion on, everything arrives at once.
 
 ## Always keep
