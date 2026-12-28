@@ -55,7 +55,7 @@ Phones go a step smaller in places; see "small screens" in the CSS. The site's o
 
 - Page edge 28px, on a phone 16px. Top bar 64px, on a phone 52px. The phone layout starts below 760px wide; smaller changes come at 1080, 859, 429 and 359px. A phone held sideways has its own rules (480px high or less).
 - Whole wall: four columns, three on an upright tablet, two on a phone, six on a phone held sideways. The words take the place after the last field; on a phone held sideways they stand in one line under the wall.
-- Series page: title, then Greg's short line or the statement, then the pictures. Five of the smaller series and Good Trees stand in rows set by hand (`ROWS` in `site/js/pages.js`); For the Eye shows one work after another with its text; the four other long series have a page of their own kind.
+- Series page: title, then Greg's short line or the statement, then the pictures. Five of the smaller series and Good Trees stand in rows set by hand (`ROWS` in `site/js/pages.js`); Good Trees is an even grid of three columns, edge to edge, and on a phone one large picture above two small ones; For the Eye shows one work after another with its text; the four other long series have a page of their own kind.
 - The bottom row keeps its places in every view: the way out at the left, stepping in the middle, the rest at the right.
 
 ## Motion

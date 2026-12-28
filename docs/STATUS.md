@@ -65,6 +65,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |
 | 2026-12-27 22:06 | The live site moved to this repository. Pictures, words and code stayed the same | None: one line in liveBooks |
 
 Before the move:
