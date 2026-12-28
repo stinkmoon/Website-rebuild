@@ -14,6 +14,7 @@ Words in quotation marks are Greg's. Don't "fix" anything on this page. The newe
 - White everywhere, except the turquoise opening, the blue About page, the dark Venice sunsets, and the ground behind single opened pictures.
 - Helvetica Neue where the visitor's device has it, a similar font elsewhere.
 - A rule for text effects (December 28, 2026): "You’ll have to make sure it all works with both Helvetica Neue and Arial depending on what type of computer accesses it." "This should be a rule for whenever we add text effects for any part of the site." "What would android phones use? We’ll have to account for that in the rule too." What follows is Claude's explanation, not Greg's words. Android phones use Roboto, so there are three fonts to try. Some phones let people choose their own, so an effect measures the letters that are really drawn. [DESIGN.md](../DESIGN.md) says how, under Motion.
+- On motion (December 28, 2026): "The design guide should not be saying no more motion." What follows is Claude's explanation, not Greg's words. [DESIGN.md](../DESIGN.md) had the words "Don't add more." after its list of small arrivals; they are gone. Its other motion rules stand, and a new motion still needs Greg's yes before it goes live.
 - On the opening and the wall, every full-screen layer, the top bar and the menu are `position: absolute`, not `fixed`. With `fixed`, a color strip stayed behind Safari's toolbar on Greg's iPhone. (On ordinary pages the bar is sticky and the menu fixed. That is fine.)
 
 ## Sets of two (December 27, 2026)
