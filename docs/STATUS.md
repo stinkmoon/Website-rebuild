@@ -16,7 +16,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 
 ## Under way, not live
 
-- A shared link to a gallery, picture or day previews the right page. Made before the move, in ten-years-zoom on the branch `claude/project-thread-o3ouvp`. It still has to come over here.
+- A picture and the series' own name in the preview of every gallery link, a new random picture each day (Greg's choice, December 27, 2026). The pictures come from [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures). Greg said yes to the whole plan; it is being set up in liveBooks. With it, Good Trees and Steps of the Post Office get their own addresses.
 
 ## The series, in the site's order
 
@@ -65,6 +65,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | The commit with this row |
 | 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |
 | 2026-12-27 22:06 | The live site moved to this repository. Pictures, words and code stayed the same | None: one line in liveBooks |
 
