@@ -16,7 +16,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 
 ## Under way, not live
 
-- A picture and the series' own name in the preview of every gallery link, a new random picture each day (Greg's choice, December 27, 2026). The pictures come from [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures). Greg said yes to the whole plan; it is being set up in liveBooks. With it, Good Trees and Steps of the Post Office get their own addresses.
+Nothing.
 
 ## The series, in the site's order
 
@@ -53,8 +53,7 @@ Greg knows these from the audit of December 27, 2026 and hasn't asked for a chan
 - A wrong web address shows the opening picture without a word.
 - With scripts turned off, the real site is a blank page.
 - If GitHub is slow, the screen can stay white for up to 8 seconds.
-- Steps of the Post Office and Good Trees have no web address of their own yet.
-- No share picture, except a trial on the Kobe page. The site map that liveBooks makes leaves out some pages.
+- Links to the whole wall (`/photographs`) and to About show no picture in a message.
 - On phones 320 wide the day controls sit a little left of center. The Series list scrolls by 2 pixels at 360 by 640.
 
 Found since the audit: a wrong part after the `#` in an address shows the whole wall without a word.
@@ -65,7 +64,8 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
-| 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | The commit with this row |
+| 2026-12-27 22:51 | Links to a gallery show one of its pictures, a new random one each day, and the name of the series. The front page shows Blueberreyes. Good Trees and Steps of the Post Office have their own addresses | None: in liveBooks, and in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
+| 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | `3cc9146` |
 | 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |
 | 2026-12-27 22:06 | The live site moved to this repository. Pictures, words and code stayed the same | None: one line in liveBooks |
 

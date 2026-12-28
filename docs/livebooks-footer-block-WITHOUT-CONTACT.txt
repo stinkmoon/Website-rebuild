@@ -18,6 +18,8 @@
     'page-nobody-shoots-film-this-way': '/photographs/nobody-shoots-film-this-way',
     'page-ten-years': '/photographs/10-years',
     'page-check-ins': '/photographs/check-ins',
+    'page-steps-of-the-post-office': '/photographs/steps-of-the-post-office',
+    'page-good-trees': '/photographs/good-trees',
     'about': '/about'
   };
   // Other addresses that lead to one of them.

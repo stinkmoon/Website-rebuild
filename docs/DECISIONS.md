@@ -9,6 +9,7 @@ Words in quotation marks are Greg's. Don't "fix" anything on this page. The newe
 - It opens on Blueberreyes alone, then the 10 Years grid. 10 Years must stay first in `ORDER`, because its days close round the opening picture.
 - One order everywhere, set by hand (December 27, 2026): "The main wall should also include the dates, and should share the order used in the series list page." Dates there are years only.
 - Some pictures wait until their gallery is opened, so that every row on the wall is full.
+- Links to a gallery show "A random picture that changes daily" from it, and the name of the series; the front page always shows Blueberreyes (December 27, 2026).
 - Pictures fade in on the smaller series pages only, not in the big series or the Index.
 - White everywhere, except the turquoise opening, the blue About page, the dark Venice sunsets, and the ground behind single opened pictures.
 - Helvetica Neue where the visitor's device has it, a similar font elsewhere.

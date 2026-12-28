@@ -18,6 +18,16 @@ The block also:
 
 On a local copy or on GitHub, series addresses look like `#page-kobe` instead.
 
+## The pictures in shared links
+
+When someone sends a link to a gallery, the message shows one of its pictures and its name. Message apps don't run the site's code, so both come from liveBooks:
+
+- Each gallery page in liveBooks, and Home, has an HTML block with one line: `<meta property="og:image" content="https://stinkmoon.github.io/gallery-link-pictures/kobe.jpg">`, with that page's own file name.
+- The name is the page's own title, or the Facebook title under SEO & Sharing.
+- The repository [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) picks a new random picture for each gallery once a day, early in the morning, from the live site's files. The front page keeps Blueberreyes. A picture named in its `leave-out.txt` is never picked.
+
+A new series needs a page in liveBooks with such a block, a line in the `PAGES` list of the footer block, and a look at `list.mjs` in that repository. Never rename that repository or make it private: the links would lose their pictures. To undo, delete those HTML blocks in liveBooks and publish; that is Greg's to decide.
+
 ## Publishing
 
 After Greg's yes, on your own machine, with your branch already on GitHub:
