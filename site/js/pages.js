@@ -20,7 +20,7 @@ const ROWS = {
   'removed-vantage-point': [2, 2, 3, 1, 2, 4, 1, 2, 3, 1, 2, 1],
   'sunsets-in-venice': [2, 3, 3, 3],
   'nobody-shoots-film-this-way': [1, 3, 3, 1],
-  [TREES]: [1, 2, 3, 2, 2, 3, 2, 3, 2, 3, 1, 3, 3, 1, 2],
+  [TREES]: Array(11).fill(3),      // a formal grid, like the one on the wall
 };
 const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k === 'style' ? n.style.cssText = v : k in n ? n[k] = v : n.setAttribute(k, v); n.append(...kids); return n; };
 
