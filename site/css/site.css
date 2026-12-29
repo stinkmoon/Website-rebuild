@@ -247,6 +247,14 @@ html[data-view=about] .menu, html.menu-open[data-view=about] .top { color: var(-
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 17px; line-height: 1.47; }
 .facts h2 { font-weight: 700; margin-bottom: 8px; } .facts p + p { margin-top: 14px; } .facts section:first-child p + p { margin-top: 2px; } .facts a { display: inline-block; padding: 6px 0; }
 .blue { margin-top: 64px; font-size: 16px; } .blue a { display: inline-block; padding: 10px 0; } .copy { font-size: 16px; }
+/* "But I'm not built for reality." while the page is scrolled: js/about.js */
+.adrift { position: relative; }          /* --room, from the script: half the room in which the line stands alone */
+.adrift .whole { position: absolute; inset: 0; opacity: 0; pointer-events: none; -webkit-user-select: none; user-select: none; }          /* the line in one piece, unseen: what a screen reader reads, once */
+.adrift .loose > span { white-space: nowrap; } .adrift .loose span span { display: inline-block; }          /* a row as the untouched line had it, and a word */
+.adrift.moving .loose span span { will-change: transform; }
+/* Where the browser can move the line by itself (Chrome, Safari from 26.4), it keeps still under the finger even when the script hears of the scroll a frame late. The script writes the same place for all others. */
+@supports (animation-timeline: scroll()) { .adrift { animation: adrift cubic-bezier(.3333, .6667, .6667, 1) both; animation-timeline: scroll(root); animation-range: 0px calc(2 * var(--room)); } }
+@keyframes adrift { from { transform: translateY(calc(-1 * var(--room))); } to { transform: translateY(0px); } }
 
 /* ---------- small screens ---------- */
 @media (max-width: 1080px) { .index-body { grid-template-columns: minmax(0, 1fr); } .peek { display: none; } }
