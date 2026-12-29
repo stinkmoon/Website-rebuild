@@ -350,3 +350,28 @@ html.dusk[data-view=page] .top::before, html.dusk .arrival :is(.page-head, h1)::
   .work-tall { display: flex; align-items: flex-end; gap: clamp(28px, 5vw, 80px); } .work-tall .work-pics { flex: 0 1 calc(var(--sum) * var(--high)); min-width: 0; max-width: 54%; } .work-tall figcaption { flex: 1 1 0; min-width: 0; padding: 0; }
   .work-tall:nth-child(odd) { flex-direction: row-reverse; }
 }
+
+/* ---------- the statement in braille, on the For the Eye page ----------
+   Nothing here hides text unless js/statement/ has set a class. */
+.focus-host { position: relative; }
+.focus-gauge { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; width: max-content; font: 500 16px/1 var(--sans); }
+.focus-gauge::before { content: "WiMmfy"; }
+.focus-host > h2 { position: relative; z-index: 1; }                 /* stays above the dots */
+.focus-toggle { position: absolute; z-index: 1; left: var(--focus-toggle-x, 130px); top: var(--focus-toggle-y, -12px); color: var(--ink); }
+.focus-dots { position: absolute; display: block; max-width: none; pointer-events: none; }     /* no z-index: the title must stay above */
+.focus-on { touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.focus-on p { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: text; }
+.focus-on::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: min(calc(var(--focus-em, 19px) * 3.2), 60px); }   /* room for a finger under the last line */
+.focus-on:focus-visible { outline-offset: 8px; }
+
+@media print { .focus-dots, .focus-toggle{ display: none !important; } }
+@media (forced-colors: active) { .focus-dots, .focus-toggle { display: none !important; } }
+
+/* Dots measured at the old width may stray past the new line ends. */
+.focus-stale .focus-dots { visibility: hidden; }
+.focus-host { scroll-margin-block: calc(var(--top) + 32px); }
+.focus-toggle { scroll-margin-block: calc(var(--top) + 32px); }
+
+.focus-aloud { left: var(--focus-aloud-x, 230px); }
+.focus-toggle { white-space: nowrap; }
+.focus-stale p { opacity: 0; }
