@@ -30,7 +30,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 | It Was What It Was: Sunsets in Venice | 11 | "Statement coming soon." |
 | Check Ins | 242 | A short text |
 | Still lifes | 24, eight of them also in For the Eye | None |
-| For the Eye | 8 | Statement, and a text for each picture except THIMK |
+| For the Eye | 8 | Statement, in braille that turns into print and can be read aloud, and a text for each picture except THIMK |
 | Kobe | 15 | None |
 | Removed Vantage Point | 24 | A short line |
 | Good Trees | 33 | Statement |
@@ -65,6 +65,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-28 19:37 | For the Eye: the whole statement stands in braille, and five lines at a time turn into print where the visitor reads. "Read in print" shows all of it. "Read aloud" speaks it in an AI voice, only when pressed | `4f13413` |
 | 2026-12-28 12:49 | For the Eye: the translated words no longer hop by up to a pixel in Chrome when the motion ends. Both text effects were tried in Roboto; the film title needed no change | `4d54f42` |
 | 2026-12-28 10:13 | Nobody Shoots Film This Way: its title turns to film on the way from the Series list into the gallery, and again from the gallery to the list | `b315e9d` |
 | 2026-12-28 09:31 | The job that picks the pictures for shared links tries six times a day instead of once | None: `e49732a` in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
