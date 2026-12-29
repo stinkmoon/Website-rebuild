@@ -12,6 +12,7 @@ import { TONES } from './hang.js';
 import { DUSK, LOOKS, look, become, halt } from './dusk.js';
 import { STAIRS, stairs } from './stairs.js';
 import { TREES } from './trees.js';
+import { enter as enterAbout, leave as leaveAbout } from './about.js';
 import { key as short } from './where.js';
 import { here, url, nameOfLink, realLinks, onMove, add, change, settle, canonical } from './address.js';
 
@@ -182,13 +183,14 @@ let last = null, index = null, first = true, entry = null; const kept = new Map(
 function show(name, r) {
   if (view && view !== 'wall' && last != null) kept.set(last, { y: scrollY, focus: document.activeElement?.closest?.('[href], button') });
   const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; const back = !clicked && kept.get(key);
+  if (was === 'about') leaveAbout();
   for (const k in views) if (k !== 'wall') views[k].hidden = k !== name;
   $$('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const on = name === 'wall' || name === 'opening'; if (!on) { time.pause(); if (was === 'wall') leaveWall(); wall.wake(false); root.classList.remove('dark', 'quiet'); const dusk = name === 'page' && r.slug === DUSK; if (dusk || look()[3]) tint.content = dusk ? `rgb(${LOOKS.dusk.slice(0, 3)})` : '#ffffff'; become(dusk, first || name === 'about'); }
   else { halt(); if (was && was !== 'wall' && was !== 'opening') wall.bg = look()[3] ? look() : LOOKS.day; wall.wake(true); }
   if (name === 'page') { renderPage(r.slug, views.page); realLinks(views.page); document.title = `${seriesName(r.slug)}, Gregory Diamond`; }
   if (name === 'index') { index ||= new Index(views.index); index.start(); document.title = 'Index, Gregory Diamond'; }
-  if (name === 'about') document.title = 'About and contact, Gregory Diamond';
+  if (name === 'about') { document.title = 'About and contact, Gregory Diamond'; enterAbout(views.about, back ? back.y : 0); }
   if (!on) {
     scrollTo(0, back ? back.y : 0); if (!first && was !== name && !calm.matches) entry = views[name].animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: was === 'wall' ? 90 : 0, easing: 'ease-out', fill: 'backwards' });
     if (back) { const f = back.focus, again = f && (f.isConnected ? f : f.getAttribute('href') && $(`a[href="${f.getAttribute('href')}"]`, views[name])); again?.focus({ preventScroll: true }); }
