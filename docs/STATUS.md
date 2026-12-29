@@ -25,7 +25,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 
 | Series | Pictures | Words on its page |
 |---|---|---|
-| 10 Years | 2,163 | A short line. Greg will write the statement |
+| 10 Years | 2,166 | A short line. Greg will write the statement |
 | Steps of the Post Office | 85 | "Statement coming soon." |
 | Nobody Shoots Film This Way | 8 | A short line |
 | Counter Portraits | 410 | Statement, and a link to a 2017 article |
@@ -37,7 +37,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 | Removed Vantage Point | 24 | A short line |
 | Good Trees | 33 | Statement |
 
-3,015 pictures, counting the shared eight once. 10 Years runs from October 31, 2016 to December 21, 2026.
+3,018 pictures, counting the shared eight once. 10 Years runs from October 31, 2016 to December 28, 2026.
 
 ## Waiting for Greg
 
