@@ -33,7 +33,7 @@ When someone sends a link to a gallery, the message shows one of its pictures an
 - Each gallery page in liveBooks, and Home, has an HTML block with one line: `<meta property="og:image" content="https://stinkmoon.github.io/gallery-link-pictures/kobe.jpg">`, with that page's own file name.
 - The name is the page's own title, or the Facebook title under SEO & Sharing.
 - The repository [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) picks a new random picture for each gallery once a day, from the live site's files. The front page keeps Blueberreyes. A picture named in its `leave-out.txt` is never picked.
-- GitHub can start such a daily job late, or not at all. So it tries six times a day, from 3:23 AM to 1:23 PM New York time (an hour later in summer), and stops at once when that day's pictures are up. If no try starts, the last pictures stay.
+- GitHub can start such a daily job late, or not at all. So it tries every hour, and stops at once when that day's pictures are up. If no try starts, the last pictures stay.
 
 A new series needs a page in liveBooks with such a block, a line in the `PAGES` list of the footer block, and a look at `list.mjs` in that repository. Never rename that repository or make it private: the links would lose their pictures. To undo, delete those HTML blocks in liveBooks and publish; that is Greg's to decide.
 
