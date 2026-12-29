@@ -41,7 +41,7 @@ A new series needs a page in liveBooks with such a block, a line in the `PAGES` 
 
 On December 28, 2026, Greg decided that new days in 10 Years go on the live site without a yes for each. For everything else the rule stays: nothing goes live without Greg's yes.
 
-The job `.github/workflows/ten-years.yml` looks in Greg's shared Drive folder, where the picked pictures are kept, one per day, each named for its date. It only reads there. When it finds a new day, it:
+The job `.github/workflows/ten-years.yml` looks in Greg's shared Drive folder, where the picked pictures are kept, one per day, each named for its date. It only reads there. GitHub can start such a job hours late, or not at all, so it tries six times a day. When it finds a new day, it:
 
 1. makes every size with `tools/pictures/ten_years.py` and brings the dates, the counts and [STATUS.md](STATUS.md) up to date
 2. runs `node tools/check.mjs`, and publishes nothing if that finds a problem

@@ -1,8 +1,8 @@
 name: New days for 10 Years
 # Puts new pictures from Greg's shared Drive folder on the live site. See "10 Years by itself" in docs/HOW-IT-RUNS.md.
 on:
-  # The clock is switched on after the first real run. GitHub can start such a job hours late, or drop it, so it tries six times a day.
-  # schedule: [{ cron: '37 0,3,14,17,20,22 * * *' }]
+  # GitHub can start such a job hours late, or drop it, so it tries six times a day.
+  schedule: [{ cron: '37 0,3,14,17,20,22 * * *' }]
   workflow_dispatch:
     inputs:
       look: { type: boolean, default: true, description: 'Only look and report. Untick to put new days on the live site.' }
