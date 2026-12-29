@@ -17,7 +17,7 @@ Files are in `site/`.
 | The rows on a series page | `ROWS` in `js/pages.js` |
 | Colors, type, spacing | `css/site.css`, following [DESIGN.md](../DESIGN.md) |
 | The small pictures in the Index | `css/thumbs.css`, written from the picture list |
-| The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md) |
+| The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md). How About moves is in `js/about.js`, which goes by the order of its sentences |
 | New pictures in 10 Years | `tools/pictures/ten_years.py`. See "Pictures" below |
 | The order of Steps of the Post Office | `LINE` in `js/stairs.js` |
 | The order of Good Trees | `GROVE` in `js/trees.js`, with `SIZE` and `ALT` in the same order, **and** the three sheets in `a/trees/` made again in that order with `tools/pictures/good_trees.py` (its `ORDER`; needs Greg's 33 scans). Old sheets with a new order show the wrong small pictures, and the check can't see it. Scans 394 and 375 stay side by side, in that order, in one row |
@@ -39,6 +39,8 @@ The five long series at the foot of the Index are placed by hand: the three sect
 
 Add one entry to `js/words.js`, named after the series, such as `"steps-of-the-post-office-statement"`, with Greg's exact words. `\n\n` starts a new paragraph. The page then shows it and drops "Statement coming soon." by itself.
 
+The For the Eye statement also has braille dots and a recording. Before you change a word of it, read the row `statement/` under "All scripts".
+
 Greg's single line breaks (`\n`) show only on Good Trees, through the `good-trees` rule for `.said-long p` in `css/site.css`. If another statement has them, add that series to the rule. "Do not edit" at the top of `words.js` means: never reword.
 
 ## All scripts
@@ -54,7 +56,7 @@ Greg's single line breaks (`\n`) show only on Good Trees, through the `good-tree
 | `wall.js`, `gl.js`, `tiles.js` | The wall: movement, drawing, loading pictures |
 | `pages.js`, `arrive.js` | Series pages, and the quiet fade on the smaller ones |
 | `braille.js` | The braille that turns into words on the For the Eye page |
-| `statement/` | The whole statement on the For the Eye page: braille that turns into print five lines at a time (`LINES` in `index.js`), and "Read aloud" (`aloud.js`). The recording and its word times are in `a/statement/`. **If that statement ever changes, both must be made again,** or the button says "Could not play". The notices in `vendor/` stay word for word |
+| `statement/` | The whole statement on the For the Eye page: braille that turns into print five lines at a time (`LINES` in `index.js`), and "Read aloud" (`aloud.js`). The recording and its word times are in `a/statement/`, asked for by name, which the check can't see. **If that statement ever changes, both must be made again,** or the button says "Could not play". The top of `aloud.js` says which voice it is and what the times mean; there is no script for making them here. `cells.js` has dots for the letters and for `, ; : . ’ —` only: a digit or any other sign gets none. The notices in `vendor/` stay word for word |
 | `about.js` | The About page while it is scrolled: the trails of light, and the one line that stays. `LINE` says which sentence that is. If the sentences on About ever change, look there |
 | `index-view.js`, `frame.js` | The Index and its small preview |
 | `time.js`, `days.js` | Stepping through the days in 10 Years and Check Ins |
@@ -71,6 +73,7 @@ Each picture exists at several sizes. Small ones are packed together in sheets; 
 | `a/still/` | Sheets for those six series |
 | `a/ten/` | 10 Years. `day/` has one picture per date; all other sizes are made from it |
 | `a/check/`, `a/portraits/`, `a/steps/`, `a/trees/` | Check Ins, Counter Portraits, Steps of the Post Office, Good Trees |
+| `a/statement/` | No pictures: the recording of the For the Eye statement and the time of each word |
 
 In both `img/` and `img/big/`, `still-lifes-06`, `07`, `13` and `14` are the old single halves of the two sets of two. Nothing uses them. Don't bring them back.
 

@@ -61,18 +61,18 @@ Phones go a step smaller in places; see "small screens" in the CSS. The site's o
 
 ## Motion
 
-Motion shows where something went; it is never decoration. Going back runs the same way in reverse.
+Motion shows where something went, or what the words are about; it is never decoration. Going back runs the same way in reverse.
 
 - A picture travels from the wall to its page and back, as one object.
 - Three series move in their own way, because of what they are: Steps of the Post Office unrolls like a staircase into one line; Good Trees grows up and branches into a formal grid; the Venice sunsets turn the white site into night.
 - The title of Nobody Shoots Film This Way is a strip of film. Chosen in the Series list, it is pulled out letter by letter and leaves by the left edge; in its gallery the film slides in from the left and turns into the heading from the first letter to the last. Opening the list from that gallery turns the heading back into film from the last letter to the first, and builds the title in the list the same way. It plays nowhere else (`site/js/film-transition.js`).
 - On the For the Eye page the messages stand in braille. "Translate the braille" turns the dots into the words, in colors from the picture; "Back to the braille" runs it backwards (`site/js/braille.js`).
-- The whole statement on the For the Eye page stands in braille, and five lines at a time turn into print where the visitor reads. The dots spread like ink into each letter and draw back into dots. "Read in print" shows all of it. "Read aloud" speaks it with a recorded AI voice, only when pressed, and the five lines follow the voice (`site/js/statement/`).
+- The whole statement on the For the Eye page stands in braille, and five lines at a time turn into print where the visitor reads. The dots spread like ink into each letter and draw back into dots. "Read in print" shows all of it. "Read aloud" speaks it with a recorded AI voice, only when pressed, and the five lines follow the voice. It starts at the top or, for a visitor who has read on, at the lines in print (`site/js/statement/`).
 - On the About page the words leave short trails of light while the page is scrolled fast, as if photographed at 1/40 s with the flash at the end. "But I'm not built for reality." stands in a room of its own and stays still and sharp while the rest streaks past; then it gives in and goes with the others. At reading speed, and whenever the page stands still, there is no light. A page that fits its window has no such room (`site/js/about.js`).
 - On the smaller series pages each picture fades in once, as it is first scrolled to. No other page does that.
 - Small arrivals that belong to the design: the opening picture and its words fade in, the titles in the Series list rise 14px into place, a page fades in.
 - **Every text effect works in Helvetica Neue, Arial and Roboto.** This is Greg's rule for the whole site. To keep it, an effect measures the letters as the visitor's device draws them, and never counts on the widths, the heights or the line breaks of one font, because some phones let people choose yet another. Before you show Greg, try it in all three, at both sizes. In a test you can switch the font with an `@font-face` named "Helvetica Neue" that loads Roboto, or Arimo, which has Arial's widths; both are free. Helvetica Neue itself is only on Macs and iPhones.
-- With Reduce Motion on, everything arrives at once.
+- With Reduce Motion on, everything arrives at once, and About is plain text without light.
 
 ## Always keep
 
@@ -90,4 +90,4 @@ Greg asked for three: Hallmark, Taste Skill and frontend design. Here they may *
 - **Taste Skill:** only its critique. No style scripts, fonts, menus or buttons from it.
 - **Frontend design:** this page is the brief, and the brief wins.
 
-**These are Greg's choices, not faults:** no headline or button on the first screen; few sections; long statements; pages as wide as the screen; the visitor's own Helvetica or Arial; near-black instead of black; thin lines and square corners; the greys written out in the CSS; the "Artist statement" line above a statement; pictures that fade in on the smaller pages.
+**These are Greg's choices, not faults:** no headline or button on the first screen; few sections; long statements; pages as wide as the screen; the visitor's own Helvetica or Arial; near-black instead of black; thin lines and square corners; the greys written out in the CSS; the "Artist statement" line above a statement; the For the Eye statement standing in braille; the light behind the moving words on About; pictures that fade in on the smaller pages.

@@ -17,7 +17,8 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The daily pictures in shared links** haven't yet been seen to change by themselves. On the first morning, December 28, 2026, GitHub didn't start the job, so it was run by hand. Now it tries six times a day.
+- **The daily pictures in shared links** haven't yet been seen to change by themselves. On the first morning, December 28, 2026, GitHub didn't start the job, so it was run by hand, and since then it tries six times a day. That evening at 7:13 it started by itself for the first time, hours late. The day's pictures were up already, so it rightly did nothing.
+- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work.
 
 ## The series, in the site's order
 
@@ -40,6 +41,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Waiting for Greg
 
 - A look at the real address in Safari and on a real iPhone, at everything that went live on December 27 and 28, 2026. Most of it was tested in Chromium only, and nothing on a real Android phone.
+- Listening once to all of "Read aloud" on the For the Eye page, a little over two minutes, for words the AI voice says wrong. So far only a speech recognizer has checked it.
 - Statements for 10 Years, Steps of the Post Office and Sunsets in Venice.
 - Exact years for Good Trees.
 - Greg's word on the dates of six For the Eye pictures: Bubble Wrap Braille, Candy Button Braille, Nail Braille, Adderall Superman, Dorsal Simultanagnosia and Full Circle. Change none of them without it.
@@ -72,7 +74,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 | 2026-12-28 09:31 | The job that picks the pictures for shared links tries six times a day instead of once | None: `e49732a` in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
 | 2026-12-27 22:51 | Links to a gallery show one of its pictures, a new random one each day, and the name of the series. The front page shows Blueberreyes. Good Trees and Steps of the Post Office have their own addresses | None: in liveBooks, and in [gallery-link-pictures](https://github.com/stinkmoon/gallery-link-pictures) |
 | 2026-12-27 22:42 | A copied link to an opened gallery, a picture or a day carries the address of its series (`/photographs/kobe#kobe-3`). Old links still work | `3cc9146` |
-| 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | 3fde1a9 |
+| 2026-12-27 22:17 | Good Trees page: 11 rows of three, edge to edge, with even gaps | `3fde1a9` |
 | 2026-12-27 22:06 | The live site moved to this repository. Pictures, words and code stayed the same | None: one line in liveBooks |
 
 Before the move:

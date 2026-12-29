@@ -23,7 +23,7 @@ On a local copy or on GitHub, series addresses look like `#page-kobe` instead.
 For visitors on networks that block GitHub, Cloudflare Pages has kept a second copy of `site/` since December 28, 2026. No visitor gets it yet. Its own address can be blocked in the same way, so it first needs an address on Greg's domain, and only liveBooks can add that. After that the footer block has to be changed to use it, and that needs Greg's yes.
 
 - It follows `main` by itself: a push updates both copies, and there is nothing extra to do. On GitHub each commit has a check named "Cloudflare Pages" that says whether it worked.
-- Every branch you push gets a public web address there too, shown with that check. So a branch here is never private.
+- Every branch you push gets a public web address there too, shown with that check as "Branch Preview URL". Greg can open it on an iPhone to see a change before it goes live; only the contact lines are missing there. Anyone else who has the address can open it too, so a branch here is never private.
 - Please don't set up another copy or another workaround. [STATUS.md](STATUS.md) says how it stands.
 
 ## The pictures in shared links
@@ -42,7 +42,7 @@ A new series needs a page in liveBooks with such a block, a line in the `PAGES` 
 After Greg's yes, on your own machine, with your branch already on GitHub:
 
 1. `git config user.email` must print a no-reply address. If it prints anything else, or nothing, set your tool's own no-reply address first.
-2. Put the change on `main` as one commit, so that one `git revert` undoes it:
+2. Put the change on `main` as one commit, so that it can be undone in one step:
 
    ```
    git fetch origin
@@ -57,16 +57,18 @@ After Greg's yes, on your own machine, with your branch already on GitHub:
    If the check finds something, don't push.
 3. Wait two minutes and check the real address.
 4. Bring the guides up to date in a second commit: a row under "What changed" in [STATUS.md](STATUS.md) with the short hash of the commit you just pushed, and [DECISIONS.md](DECISIONS.md) if Greg decided something. Push that too.
-5. Close the pull request, if there is one, and delete your branch on GitHub: `git push origin --delete YOUR-BRANCH`. Then the branches there are always the work still under way.
+5. Close the pull request, if there is one, and delete your branch on GitHub: `git push origin --delete YOUR-BRANCH`. If your tool can't delete it, say so in [STATUS.md](STATUS.md), so that nobody takes the branch for work still under way.
 
 **Don't use GitHub's merge button** until Greg has turned on "Keep my email addresses private" (GitHub, profile picture, Settings, Emails). Without it, the button writes the address of Greg's GitHub account into the public history, and that can't be changed later.
 
 ## Undo
 
-- **One change:** find its commit in the first table under "What changed" in [STATUS.md](STATUS.md). On a new branch from `main`, run `git revert` with that commit, check it, show Greg, and publish it like any other change. The newest change reverts cleanly; older ones often conflict with what came after. Then run `git revert --abort`, and tell Greg what else is involved.
-- **A change from before the move** (the second table there)**:** its commit is in ten-years-zoom, so `git revert` doesn't know it here. On a new branch from `main`, in the top folder, run `git -C path/to/ten-years-zoom diff --binary COMMIT~1 COMMIT -- site | git apply -R`. If git says the patch doesn't apply, nothing was changed and later changes are in the way: tell Greg. If it applies, check it, show Greg, and publish it like any other change.
+- **One change:** find its commit in the first table under "What changed" in [STATUS.md](STATUS.md). On a new branch from `main`, in the top folder, run `git diff --binary COMMIT~1 COMMIT -- site | git apply -R`. It takes back that change's part of the site and leaves the guides alone; a plain `git revert` often stops at a guide that was edited since. If git says the patch doesn't apply, nothing was changed and later changes are in the way: tell Greg what else is involved. If it applies, check it, show Greg, and publish it like any other change.
+- **A change from before the move** (the second table there)**:** the same, but its commit is in ten-years-zoom, so the command is `git -C path/to/ten-years-zoom diff --binary COMMIT~1 COMMIT -- site | git apply -R`.
 - **The move to this repository:** in the footer block, put back the line `var HOME = 'https://stinkmoon.github.io/ten-years-zoom/site/';`, as described under "Changing the footer block". The site then shows what ten-years-zoom holds, which is how it was on December 27, 2026, at 10:06 PM. Changes made here since then are gone from view.
 - **The whole new site:** delete the footer block and click Publish. The old liveBooks pages come back. Copy the block somewhere safe first, because it holds the contact lines.
+
+After undoing a change, correct the guides by hand: they still describe it. The undo gets a row of its own under "What changed".
 
 ## Changing the footer block
 

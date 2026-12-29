@@ -28,7 +28,7 @@ You are working on Greg's photography website. These rules are the same for Clau
 2. Make the smallest change that does it.
 3. Run `node tools/check.mjs`. It finds missing or wrong picture files, scripts that don't fit together, split sets, leaked contact details, and commits made under a personal address. It needs Node 18 or newer and nothing else.
 4. Look at it in a browser at computer size (1440 by 900) and phone size (390 by 844), going in and coming back out, with no errors in the console. Try a text effect in Helvetica Neue, Arial and Roboto too; [DESIGN.md](DESIGN.md) says how, under Motion. Say plainly what you didn't test. Safari and a real iPhone often behave differently from Chromium.
-5. Show Greg: pictures of before and after, or, if your tool can make one, a private page Greg can open on an iPhone.
+5. Show Greg: pictures of before and after, or something to open on an iPhone. That can be a private page, if your tool can make one, or the test copy that every pushed branch gets ([docs/HOW-IT-RUNS.md](docs/HOW-IT-RUNS.md), under "A second copy").
 6. After the yes, publish as [docs/HOW-IT-RUNS.md](docs/HOW-IT-RUNS.md) says, then check the real address.
 7. In the same piece of work, bring the guides up to date: `docs/STATUS.md`, with a row under "What changed", and `docs/DECISIONS.md` if Greg decided something, with the date and Greg's exact words. If someone else publishes your change, leave the row to them.
 
