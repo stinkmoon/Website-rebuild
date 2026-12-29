@@ -65,6 +65,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-28 20:59 | About: scrolled fast, the words leave trails of light, while "But I'm not built for reality." stays still and sharp, then goes with the others. No words changed | `1559e96` |
 | 2026-12-28 19:37 | For the Eye: the whole statement stands in braille, and five lines at a time turn into print where the visitor reads. "Read in print" shows all of it. "Read aloud" speaks it in an AI voice, only when pressed | `4f13413` |
 | 2026-12-28 12:49 | For the Eye: the translated words no longer hop by up to a pixel in Chrome when the motion ends. Both text effects were tried in Roboto; the film title needed no change | `4d54f42` |
 | 2026-12-28 10:13 | Nobody Shoots Film This Way: its title turns to film on the way from the Series list into the gallery, and again from the gallery to the list | `b315e9d` |
