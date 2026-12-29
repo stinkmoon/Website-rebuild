@@ -1,0 +1,61 @@
+name: New days for 10 Years
+# Puts new pictures from Greg's shared Drive folder on the live site. See "10 Years by itself" in docs/HOW-IT-RUNS.md.
+on:
+  # The clock is switched on after the first real run. GitHub can start such a job hours late, or drop it, so it tries six times a day.
+  # schedule: [{ cron: '37 0,3,14,17,20,22 * * *' }]
+  workflow_dispatch:
+    inputs:
+      look: { type: boolean, default: true, description: 'Only look and report. Untick to put new days on the live site.' }
+permissions: { contents: write, pages: write, issues: write, actions: write }
+concurrency: { group: ten-years }
+jobs:
+  add:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: '${{ github.token }}', LOOK: "${{ inputs.look && '--look' || '' }}", LIVE: 'https://stinkmoon.github.io/Website-rebuild/site/js/data.js' }
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install 'pillow==13.0.0' pillow-heif
+      - name: Look in Drive and add what is new
+        run: python3 tools/pictures/ten_years_drive.py "$RUNNER_TEMP/report" $LOOK
+        env: { TEN_YEARS_FOLDER: '${{ secrets.TEN_YEARS_FOLDER }}' }
+      - name: Check the site and publish
+        run: |
+          [ -s "$RUNNER_TEMP/report/message.txt" ] || { echo 'Nothing new to publish.'; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site docs/STATUS.md tools/pictures/ten-years-seen.json
+          git commit -qF "$RUNNER_TEMP/report/message.txt"
+          node tools/check.mjs
+          git push origin HEAD:main      # if someone else pushed meanwhile, this stops, and the next try starts afresh
+      # A push by a job doesn't make GitHub Pages build the site, so this asks for it. It also catches up if an earlier try stopped halfway.
+      - name: Make sure the live site has it
+        if: env.LOOK == ''
+        run: |
+          for n in $(seq 40); do
+            curl -sf "$LIVE?$RANDOM$n" -o live.js && cmp -s live.js site/js/data.js && { echo 'The live site is up to date.'; exit 0; }
+            if [ $((n % 20)) = 1 ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status; fi
+            sleep 20
+          done
+          echo 'The live site still shows the earlier version.'; exit 1
+      - name: Tell Greg what waits
+        if: env.LOOK == ''
+        run: |
+          title='10 Years: pictures that wait for Greg'
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ ! -s "$RUNNER_TEMP/report/greg.md" ]; then
+            [ -z "$n" ] || gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -f state=closed --jq .state
+            exit 0
+          fi
+          { echo 'The daily job left these alone. Tell Claude what you would like for each.'; echo; cat "$RUNNER_TEMP/report/greg.md"; } > body.md
+          if [ -z "$n" ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@body.md --jq .number)
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$n/assignees" -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .number
+          elif [ "$(gh api "repos/$GITHUB_REPOSITORY/issues/$n" --jq .body)" != "$(cat body.md)" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -F body=@body.md --jq .number
+            gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body='The list above has changed.' --jq .id
+          fi
+      # GitHub switches off scheduled jobs after 60 days without changes. Switching it on again each time keeps it running.
+      - if: env.LOOK == ''
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/ten-years.yml/enable"
