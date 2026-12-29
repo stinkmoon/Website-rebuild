@@ -11,6 +11,7 @@ import { STAIRS, stairs, stairFile } from './stairs.js';
 import { TREES, trees, treeItems } from './trees.js';
 import { NOTES } from './notes.js';
 import { braille } from './braille.js';
+import { statement } from './statement/index.js';
 export { ORDER, span };
 
 // Pictures per row, by hand. The order never changes.
@@ -99,6 +100,7 @@ function singlesPage(slug, root) {
   root.append(el('div', { className: 'arrival' }, head(slug, facts(slug))));      // the title rests inside this box: see arrive.js
   const box = NOTES[slug] ? worksOf(slug, s.items) : rowsOf(slug, s.items, ROWS[slug]);
   root.append(...said(slug), box); arrive(slug, box);
+  if (slug === 'for-the-eye') statement(root.querySelector('.said-long'));      // it stands in braille, and turns into print where you read
 }
 
 // Small pictures out of sheets, as links. Each sheet is fetched when its first picture comes near.

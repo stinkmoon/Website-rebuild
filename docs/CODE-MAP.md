@@ -54,6 +54,7 @@ Greg's single line breaks (`\n`) show only on Good Trees, through the `good-tree
 | `wall.js`, `gl.js`, `tiles.js` | The wall: movement, drawing, loading pictures |
 | `pages.js`, `arrive.js` | Series pages, and the quiet fade on the smaller ones |
 | `braille.js` | The braille that turns into words on the For the Eye page |
+| `statement/` | The whole statement on the For the Eye page: braille that turns into print five lines at a time (`LINES` in `index.js`), and "Read aloud" (`aloud.js`). The recording and its word times are in `a/statement/`. **If that statement ever changes, both must be made again,** or the button says "Could not play". The notices in `vendor/` stay word for word |
 | `index-view.js`, `frame.js` | The Index and its small preview |
 | `time.js`, `days.js` | Stepping through the days in 10 Years and Check Ins |
 | `stairs.js`, `dusk.js`, `trees.js` | Own motions of Steps of the Post Office, Sunsets in Venice, Good Trees |
