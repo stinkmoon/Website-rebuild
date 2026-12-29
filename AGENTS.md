@@ -12,7 +12,7 @@ You are working on Greg's photography website. These rules are the same for Clau
 
 ## Rules
 
-- **Nothing goes live without Greg's clear yes to that change.** A push or merge to `main` that touches `site/` is live within minutes. Work on a branch and show Greg first. If Greg has given one assistant the job of publishing, leave the publishing to it (STATUS says who).
+- **Nothing goes live without Greg's clear yes to that change.** A push or merge to `main` that touches `site/` is live within minutes. Work on a branch and show Greg first. If Greg has given one assistant the job of publishing, leave the publishing to it (STATUS says who). One exception, by Greg's decision: a job adds new days to 10 Years by itself ([docs/HOW-IT-RUNS.md](docs/HOW-IT-RUNS.md), "10 Years by itself"). It covers nothing else.
 - **Greg's words are exact.** Don't write, reword or correct titles, captions, dates or statements. If words are missing, ask Greg.
 - **Pictures are never cropped, straightened, retouched or generated.** Originals are read only and are not in this repository.
 - **Two works are sets of two and never show one part alone:** Dorsal Simultanagnosia and Huggie.

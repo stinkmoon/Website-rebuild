@@ -18,7 +18,7 @@ Files are in `site/`.
 | Colors, type, spacing | `css/site.css`, following [DESIGN.md](../DESIGN.md) |
 | The small pictures in the Index | `css/thumbs.css`, written from the picture list |
 | The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md). How About moves is in `js/about.js`, which goes by the order of its sentences |
-| New pictures in 10 Years | `tools/pictures/ten_years.py`. See "Pictures" below |
+| New pictures in 10 Years | A job adds them: `.github/workflows/ten-years.yml` runs `tools/pictures/ten_years_drive.py`, which uses `ten_years.py`. See "10 Years by itself" in [HOW-IT-RUNS.md](HOW-IT-RUNS.md) |
 | The order of Steps of the Post Office | `LINE` in `js/stairs.js` |
 | The order of Good Trees | `GROVE` in `js/trees.js`, with `SIZE` and `ALT` in the same order, **and** the three sheets in `a/trees/` made again in that order with `tools/pictures/good_trees.py` (its `ORDER`; needs Greg's 33 scans). Old sheets with a new order show the wrong small pictures, and the check can't see it. Scans 394 and 375 stay side by side, in that order, in one row |
 
@@ -77,7 +77,7 @@ Each picture exists at several sizes. Small ones are packed together in sheets; 
 
 In both `img/` and `img/big/`, `still-lifes-06`, `07`, `13` and `14` are the old single halves of the two sets of two. Nothing uses them. Don't bring them back.
 
-**The monthly 10 Years update.** Put Greg's new pictures in one folder, one per day, each named for its date, such as `2026-12-23.jpg`. Then run:
+**10 Years by hand.** A job adds new days by itself. If it can't, put Greg's new pictures in one folder, one per day, each named for its date, such as `2026-12-23.jpg`. Then run:
 
 `python3 tools/pictures/ten_years.py FOLDER path/to/site`
 

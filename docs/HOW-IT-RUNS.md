@@ -37,6 +37,30 @@ When someone sends a link to a gallery, the message shows one of its pictures an
 
 A new series needs a page in liveBooks with such a block, a line in the `PAGES` list of the footer block, and a look at `list.mjs` in that repository. Never rename that repository or make it private: the links would lose their pictures. To undo, delete those HTML blocks in liveBooks and publish; that is Greg's to decide.
 
+## 10 Years by itself
+
+On December 28, 2026, Greg decided that new days in 10 Years go on the live site without a yes for each. For everything else the rule stays: nothing goes live without Greg's yes.
+
+The job `.github/workflows/ten-years.yml` looks in Greg's shared Drive folder, where the picked pictures are kept, one per day, each named for its date. It only reads there. When it finds a new day, it:
+
+1. makes every size with `tools/pictures/ten_years.py` and brings the dates, the counts and [STATUS.md](STATUS.md) up to date
+2. runs `node tools/check.mjs`, and publishes nothing if that finds a problem
+3. puts it all on `main` as one commit named "10 Years: add ..."
+4. asks GitHub Pages to build the site, because a push by a job doesn't do that, and waits until the live site shows the new days
+
+**What waits for Greg.** The job never swaps or removes a picture. It leaves alone, and lists in an issue here named "10 Years: pictures that wait for Greg":
+- a picture that was swapped, changed or removed in Drive after it went on the site
+- a new picture that lies on its side, is very small, isn't 3 by 4 or can't be opened, and a raw file (`.dng`)
+- two pictures for one day, a day still to come, and more than 31 new days at once
+
+The 13 days Greg took out are skipped without a word.
+
+**After Greg decides**, do it by hand like any other change. `TEN_YEARS_FOLDER=link python3 tools/pictures/ten_years_drive.py --seen 2026-12-23` then tells the job that this day is settled; publish the changed `tools/pictures/ten-years-seen.json` with it. That file holds a fingerprint of each picture's file in Drive, never a link.
+
+**The link to the folder is private.** It is kept only as a secret named `TEN_YEARS_FOLDER` (Settings, Secrets and variables, Actions). Never write it in a file, a commit or an issue. The folder has to stay shared as "Anyone with the link". If Google changes its list page, the job stops and changes nothing.
+
+**By hand:** on GitHub, Actions, "New days for 10 Years", Run workflow. With "Only look and report" ticked, nothing changes. **To stop it:** the same page, the three dots, Disable workflow. **To take a day back:** undo its commit as described under "Undo", then use `--seen` for that day, or the job adds it again.
+
 ## Publishing
 
 After Greg's yes, on your own machine, with your branch already on GitHub:

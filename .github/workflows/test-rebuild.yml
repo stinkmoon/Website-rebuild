@@ -1,4 +1,0 @@
-name: Test - can a job ask GitHub Pages to build
-on: { push: { branches: [claude/project-thread-bstemw], paths: [.github/workflows/test-rebuild.yml] } }
-permissions: { pages: write }
-jobs: { ask: { runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{ run: 'gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"', env: { GH_TOKEN: '${{ github.token }}' } }] } }
