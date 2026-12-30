@@ -7,5 +7,5 @@ export const words = {
   "hate-endings": "I hate endings",
   "removed-vantage-point-line": "No horizon lines. Inspired by dreams.",
   "nobody-shoots-film-this-way-line": "Exploring a collision between analog and digital photographic formats.",
-  "check-ins-lesson": "I parked my car and photographed the building, showing the same dedication and consistency I applied to the job itself, until the day they fired me for dubious reasons. It taught me a valuable lesson: Work won’t love you back."
+  "check-ins-statement": "This is the side of one building in Playa Vista, California, in 242 pictures from June 2014 to November 2015. The edge of the roof cuts across every frame. A window or a lamp slips in and out. The sky goes from white to blue to nearly black. Side by side, the pictures turn into a pattern that nobody walking past the building would ever see.\n\nI parked my car and photographed the building, showing the same dedication and consistency I applied to the job itself, until the day they fired me for dubious reasons.\n\nAnyone who has shown up for the same job day after day may have a wall like this one. It taught me a valuable lesson: Work won’t love you back."
 };
