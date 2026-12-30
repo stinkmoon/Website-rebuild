@@ -179,10 +179,13 @@ function atRest(s) {
 }
 
 // ---------- views ----------
+// What Google shows for the front page, in Greg's choice of words. liveBooks holds the same words for its Home page: change both together. Every other place keeps the description that index.html comes with.
+const FRONT = { title: 'Gregory Diamond, Photographer in Brooklyn', about: "Everything in life has an endgame. That's reality. But I'm not built for reality. Still lifes, portraits and ongoing series by Gregory Diamond." };
+const about = $('meta[name=description]'), usual = { title: document.title, about: about.content };
 let last = null, index = null, first = true, entry = null; const kept = new Map();
 function show(name, r) {
   if (view && view !== 'wall' && last != null) kept.set(last, { y: scrollY, focus: document.activeElement?.closest?.('[href], button') });
-  const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; const back = !clicked && kept.get(key);
+  const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; about.content = (name === 'opening' ? FRONT : usual).about; if (was === 'opening') document.title = usual.title; const back = !clicked && kept.get(key);
   if (was === 'about') leaveAbout();
   for (const k in views) if (k !== 'wall') views[k].hidden = k !== name;
   $$('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -249,7 +252,7 @@ const openState = () => ({ ...wall.state('pic', 'still-lifes', 0), rect: opening
 function cover() { root.classList.add('handed'); }
 function uncover() { root.classList.remove('handed'); }
 function toOpening(was) {
-  root.dataset.view = 'opening'; const s = openState(); show('opening', {}); document.title = 'Gregory Diamond Photography'; shown = '';
+  root.dataset.view = 'opening'; const s = openState(); show('opening', {}); document.title = FRONT.title; shown = '';
   if (was === 'wall' && !calm.matches) { cover(); wall.to(s); } else { uncover(); wall.to(s, { cut: true }); }
   first = false; if (document.activeElement !== document.body) opener.focus({ preventScroll: true }); behind(); listen();
 }
