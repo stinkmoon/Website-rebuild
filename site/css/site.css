@@ -179,7 +179,7 @@ figcaption span { display: block; }
 
 .said p { font: 500 clamp(1.55rem, 2.9vw, 2.7rem)/1.18 var(--sans); letter-spacing: -.03em; text-wrap: pretty; }
 .said-lead { margin: 0 0 72px; } .said-lead p { max-width: 16em; }
-.view-page:is([data-series=ten-years], [data-series=check-ins]) .said-lead p { max-width: 23em; }
+.view-page[data-series=ten-years] .said-lead p { max-width: 23em; }
 .said-last { padding: clamp(56px, 8vw, 118px) 0 0; }
 
 .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 3px; }

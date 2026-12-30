@@ -17,7 +17,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except two: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed, and `claude/project-thread-4rj6hd`, the front page words for Google, which are live.
+- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except three: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed; `claude/project-thread-4rj6hd`, the front page words for Google, which are live; and `claude/project-thread-o23w3x`, the longer Check Ins statement, which is live.
 
 ## The series, in the site's order
 
@@ -28,7 +28,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 | Nobody Shoots Film This Way | 8 | A short line |
 | Counter Portraits | 410 | Statement, and a link to a 2017 article |
 | It Was What It Was: Sunsets in Venice | 11 | "Statement coming soon." |
-| Check Ins | 242 | A short text |
+| Check Ins | 242 | Statement |
 | Still lifes | 24, eight of them also in For the Eye | None |
 | For the Eye | 8 | Statement, in braille that turns into print and can be read aloud, and a text for each picture except THIMK |
 | Kobe | 15 | None |
@@ -66,6 +66,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-30 15:41 | Check Ins: a longer artist statement, three paragraphs, in the size of the other whole statements. It replaces the short text | `01b7bc6` |
 | 2026-12-30 10:12 | The front page has its own title and description for Google. Every other page keeps the ones it had. Nothing in the pages themselves looks different | `c311a96` |
 | 2026-12-30 10:09 | Greg's own font, StinkMoon Sans 0.200, is stored in [fonts/](../fonts/README.md). The site doesn't use it | None: outside `site/` |
 | 2026-12-28 21:31 | 10 Years: December 23, 24 and 28 are up, the first days added by the new job. From now on it adds new days by itself, with a commit named "10 Years: add ..." and no row here | `dd6e49d` |
