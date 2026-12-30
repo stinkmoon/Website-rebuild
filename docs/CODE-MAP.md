@@ -18,6 +18,7 @@ Files are in `site/`.
 | Colors, type, spacing | `css/site.css`, following [DESIGN.md](../DESIGN.md) |
 | The small pictures in the Index | `css/thumbs.css`, written from the picture list |
 | The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md). How About moves is in `js/about.js`, which goes by the order of its sentences |
+| The front page's title and description for Google | `FRONT` in `js/main.js`, **and** the same words on the Home page in liveBooks. The other titles are in `js/main.js` too; their one shared description is in `index.html` |
 | New pictures in 10 Years | A job adds them: `.github/workflows/ten-years.yml` runs `tools/pictures/ten_years_drive.py`, which uses `ten_years.py`. See "10 Years by itself" in [HOW-IT-RUNS.md](HOW-IT-RUNS.md) |
 | The order of Steps of the Post Office | `LINE` in `js/stairs.js` |
 | The order of Good Trees | `GROVE` in `js/trees.js`, with `SIZE` and `ALT` in the same order, **and** the three sheets in `a/trees/` made again in that order with `tools/pictures/good_trees.py` (its `ORDER`; needs Greg's 33 scans). Old sheets with a new order show the wrong small pictures, and the check can't see it. Scans 394 and 375 stay side by side, in that order, in one row |

@@ -17,7 +17,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except `claude/project-thread-bstemw`: that was the test of the 10 Years job, and nothing in it is needed.
+- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except two: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed, and `claude/project-thread-4rj6hd`, the front page words for Google, which are live.
 
 ## The series, in the site's order
 
@@ -66,6 +66,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-30 10:12 | The front page has its own title and description for Google. Every other page keeps the ones it had. Nothing in the pages themselves looks different | `c311a96` |
 | 2026-12-30 10:09 | Greg's own font, StinkMoon Sans 0.200, is stored in [fonts/](../fonts/README.md). The site doesn't use it | None: outside `site/` |
 | 2026-12-28 21:31 | 10 Years: December 23, 24 and 28 are up, the first days added by the new job. From now on it adds new days by itself, with a commit named "10 Years: add ..." and no row here | `dd6e49d` |
 | 2026-12-28 20:59 | About: scrolled fast, the words leave trails of light, while "But I'm not built for reality." stays still and sharp, then goes with the others. No words changed | `1559e96` |

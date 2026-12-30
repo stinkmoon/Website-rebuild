@@ -10,6 +10,7 @@ Words in quotation marks are Greg's. Don't "fix" anything on this page. The newe
 - One order everywhere, set by hand (December 27, 2026): "The main wall should also include the dates, and should share the order used in the series list page." Dates there are years only.
 - Some pictures wait until their gallery is opened, so that every row on the wall is full.
 - Links to a gallery show "A random picture that changes daily" from it, and the name of the series; the front page always shows Blueberreyes (December 27, 2026).
+- What Google shows for the front page (December 30, 2026). Greg chose: "Statement, Brooklyn ok". The first three sentences of the description are Greg's own, from the statement on the About page; the title and the last sentence are Claude's words. Asked whether to change the site's code: "Yes, front page only". So the series, About and the Index keep theirs.
 - Pictures fade in on the smaller series pages only, not in the big series or the Index.
 - White everywhere, except the turquoise opening, the blue About page, the dark Venice sunsets, and the ground behind single opened pictures.
 - Helvetica Neue where the visitor's device has it, a similar font elsewhere.
