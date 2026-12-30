@@ -1,0 +1,60 @@
+/* StinkMoon Sans 0.200. The web files, then fallback faces that keep the lines in place while the font loads.
+   Where the numbers come from: SOURCE.md. To use:
+   font-family: "StinkMoon Sans", "StinkMoon Sans HN", "StinkMoon Sans Arial", "StinkMoon Sans Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif; */
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Regular.core.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Regular.ext.woff2) format("woff2");
+  unicode-range: U+00A1-00A8, U+00AA-00AC, U+00AE-00B6, U+00B8-017F, U+0192, U+02C6-02C7, U+02D8-02DD, U+2010-2011, U+201A, U+201E, U+2020-2021, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212; }
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Medium.core.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Medium.ext.woff2) format("woff2");
+  unicode-range: U+00A1-00A8, U+00AA-00AC, U+00AE-00B6, U+00B8-017F, U+0192, U+02C6-02C7, U+02D8-02DD, U+2010-2011, U+201A, U+201E, U+2020-2021, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212; }
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Bold.core.woff2) format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+
+@font-face { font-family: "StinkMoon Sans"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url(StinkMoonSans-Bold.ext.woff2) format("woff2");
+  unicode-range: U+00A1-00A8, U+00AA-00AC, U+00AE-00B6, U+00B8-017F, U+0192, U+02C6-02C7, U+02D8-02DD, U+2010-2011, U+201A, U+201E, U+2020-2021, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212; }
+
+/* Helvetica Neue (Mac, iPhone): estimates from published average widths, not measured. Measure on a Mac before use. */
+
+@font-face { font-family: "StinkMoon Sans HN"; font-weight: 400; src: local("Helvetica Neue");
+  size-adjust: 98.86%; ascent-override: 98.62%; descent-override: 21.95%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans HN"; font-weight: 500; src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+  size-adjust: 99.56%; ascent-override: 97.93%; descent-override: 21.80%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans HN"; font-weight: 700; src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  size-adjust: 100.24%; ascent-override: 97.26%; descent-override: 21.65%; line-gap-override: 0%; }
+
+/* Arial (Windows): measured on Arimo, which has Arial's widths. Windows has no medium Arial, so 500 uses the regular. */
+
+@font-face { font-family: "StinkMoon Sans Arial"; font-weight: 400; src: local("Arial");
+  size-adjust: 99.79%; ascent-override: 97.70%; descent-override: 21.74%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans Arial"; font-weight: 500; src: local("Arial");
+  size-adjust: 103.07%; ascent-override: 94.59%; descent-override: 21.05%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans Arial"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.25%; ascent-override: 97.26%; descent-override: 21.65%; line-gap-override: 0%; }
+
+/* Roboto (Android): measured on Roboto. */
+
+@font-face { font-family: "StinkMoon Sans Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 100.53%; ascent-override: 96.99%; descent-override: 21.59%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans Roboto"; font-weight: 500; src: local("Roboto Medium"), local("Roboto-Medium");
+  size-adjust: 102.78%; ascent-override: 94.87%; descent-override: 21.11%; line-gap-override: 0%; }
+
+@font-face { font-family: "StinkMoon Sans Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 105.26%; ascent-override: 92.63%; descent-override: 20.62%; line-gap-override: 0%; }

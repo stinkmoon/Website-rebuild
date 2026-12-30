@@ -1,0 +1,13 @@
+# What StinkMoon Sans 0.200 was built with (Python 3.13). build.py needs the first six.
+fonttools==4.69.1
+ufoLib2==0.19.1
+ufo2ft==3.11.0
+ttfautohint-py==0.6.1
+booleanOperations==0.10.0
+brotli==1.2.1
+# check.py also needs:
+uharfbuzz==0.57.0
+freetype-py==2.3.0
+opentype-sanitizer==9.2.0
+# masters.py (how the two masters were taken out of the original) needs:
+glyphsLib==6.17.2

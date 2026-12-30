@@ -66,6 +66,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-30 10:15 | Greg's own font, StinkMoon Sans 0.200, is stored in [fonts/](../fonts/README.md). The site doesn't use it | None: outside `site/` |
 | 2026-12-28 21:31 | 10 Years: December 23, 24 and 28 are up, the first days added by the new job. From now on it adds new days by itself, with a commit named "10 Years: add ..." and no row here | `dd6e49d` |
 | 2026-12-28 20:59 | About: scrolled fast, the words leave trails of light, while "But I'm not built for reality." stays still and sharp, then goes with the others. No words changed | `1559e96` |
 | 2026-12-28 19:37 | For the Eye: the whole statement stands in braille, and five lines at a time turn into print where the visitor reads. "Read in print" shows all of it. "Read aloud" speaks it in an AI voice, only when pressed | `4f13413` |

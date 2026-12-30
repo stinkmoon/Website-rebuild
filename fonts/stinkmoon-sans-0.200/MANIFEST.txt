@@ -1,0 +1,38 @@
+% MANIFEST for StinkMoon Sans 0.200
+% A changed version of Remus Variable 0.200, released under the GUST Font License (GUST-FONT-LICENSE.txt).
+% The authors of the earlier fonts do not support this version. CHANGES.md lists the changes, SOURCE.md the sources.
+
+% Font names of this work (new names, as clause 1 of the GUST Font License requests):
+StinkMoon Sans Regular
+StinkMoon Sans Medium
+StinkMoon Sans Bold
+
+% Every file of this work, with its SHA-256. The fonts, the css, CHANGES.md, SOURCE.md, MANIFEST.txt and source/ are
+% this work's own files under new names. The others are the license and the unchanged notices of the earlier fonts.
+4d5faa2e92b9c1637f0af69a521aa202a66c1502832e2f633aa53a5a858f5684  AUTHORS.txt
+29141ee126d4285e994bfca079e193aa098cc5eeef77a4f30ef873f1de707287  CHANGES.md
+ef65c13e83ce951196d3e0feadc995d461fc0bcdc626d23986182b0311e77692  CONTRIBUTORS.txt
+a746108477b2fa685845e7596b7ad8342bc358704b2b7da355f2df0a0cb8ad85  GUST-FONT-LICENSE.txt
+c3c7c49085d4c8d722ca98937b2378619b45dd0b5bd1456bcd61be95d8b954f1  LPPL-1.3c.tex
+97bb6fef3776bd2b769c49178a4093138ade13c0f57e04968e4fe44d1ea421d5  MANIFEST-Remus-Variable.txt
+3263a067e409258be34027de883e618cc2c76c70135897835f65f3c569dec5d1  MANIFEST-TeX-Gyre-Heros.txt
+b298d718be4d7cd9bb7ddeecaba7c5fff508741c60cc412acacfc48a4db786d7  README-Remus-Variable.txt
+cb41cbe4091a67a7a7b39df62553a7fc05f03e9014d7d1e148687967f3250188  README-TeX-Gyre-Heros.txt
+f05113a90f6e478f1f2d1b14228760aeecd0896ace2bd38c69a071ef4080c4c4  SOURCE.md
+f0de29f0932e7e489eaa7c122fb07632dbad106af3221b41b7817df95f68a9a5  StinkMoonSans-Bold.core.woff2
+0170aa4c8b72dd70149b77271e063ec16fee8f84f89ea165c6924bd36a3e6808  StinkMoonSans-Bold.ext.woff2
+16912fd83d6203c0c69e8fdea37dabe883c351fa1faa73de5ebfb46dce2ba6ba  StinkMoonSans-Bold.ttf
+847d4b5f6dbd3dae0886e5d39c98e89dad6f4884112786f3a82cd91ef9200a75  StinkMoonSans-Medium.core.woff2
+e77c76c9c18e1408256fcc1d1e158f95908be63e834a6f52b314e69820ab0139  StinkMoonSans-Medium.ext.woff2
+f5207e7b048b05b32ce3c12bbf9876820bbd5639c5d21770c16349b8212c6858  StinkMoonSans-Medium.ttf
+eb0c0e621ad289446fed30b8f38aa7f66914d97a5e5e497f6ca14ab9b742dd82  StinkMoonSans-Regular.core.woff2
+b5397c7146255214f1cf0b0ed793e99453f902fe0d8f9b7baa7e48b00b327410  StinkMoonSans-Regular.ext.woff2
+c480034e68f6ed888ad8b4204369c13628a7a759950fec095f6c50238172ce3f  StinkMoonSans-Regular.ttf
+8e51248dedad8a379cf630f35977765aaffd31dcfb95001d9a5576170a70a7eb  source/build.py
+5cd1494786a7bd38526933bc783f6583050866b6a396662482af36299d21e8b7  source/check.py
+22c823c6cdee1ae3fdc74bf80bda32409a04d65318499228132a86db85d2c717  source/edits.py
+b643a2f464d7e08546ccba529641d1e05ea5b3e36bbb12d89a9c15467179f717  source/masters-ufo.tar.gz
+b580f1b60ccd288adbf9901ff705b2e2034a1ee667251074fac6c97bd4ef8fb2  source/masters.py
+74fd19ea17887d4d213ad2e97c389d75ce0aa6a95e384adce4c8f5d592fca6e2  source/polish.py
+199c65a19c1044e2373095660092158650e39a9e771449541434c2b412588a53  source/requirements.txt
+133d5fe9c42f2ff641d0732a34f910b9968d4f28f6367c889cac05c203ef73f1  stinkmoon-sans.css
