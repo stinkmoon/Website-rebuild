@@ -28,6 +28,7 @@ The values live in `:root` at the top of `site/css/site.css`. Use the names, not
 - Three light greys are written out in the CSS, for quiet lines and for titles that step back: `#c3c6cc`, `#a9adb4`, `#a4a7ad`.
 - **Behind a dark picture** `--ink`, `--soft` and `--count` turn light (`html.dark` in the CSS).
 - **The Venice sunsets** have a dark moving sky whose colors were measured in Greg's sunsets (`SKIES` in `site/js/dusk.js`). `WORDS` in the same file turns the words light and `--line` dark; `--sky` is `#9dbbf7` there.
+- **Removed Vantage Point** has a light moving sky behind its series page. Its colors were measured in the pictures of each row and then lightened (`AIR` in `site/js/open-sky.js`). Behind the seven pictures that stand on white the page stays pure white, always. `--soft` is as dark as `--count` there, so that small words can be read on the blue. On the wall the gallery stays white.
 - **Behind one opened picture** (`TONES` in `site/js/hang.js`): chosen by hand for each picture of the six smaller series, `#121212` for Counter Portraits, white for 10 Years, Check Ins and Good Trees.
 - **The film** in the title of Nobody Shoots Film This Way has its own colors, a dark glossy face and a pale back, written out where it is drawn (`site/js/film.js`). Its letters keep the color of the title.
 
@@ -41,6 +42,7 @@ One family: `"Helvetica Neue", Helvetica, Arial, sans-serif`, from the visitor's
 | Titles in the Series list | 27 to 60px, 500; down to 21px where the list wouldn't fit (`fitMenu()` in `site/js/main.js`) |
 | Series title on its page, and "Index" | `clamp(2.5rem, 5.8vw, 5.8rem)`, 500, tight |
 | Greg's short line | `clamp(1.55rem, 2.9vw, 2.7rem)`, 500 |
+| The words by David Lynch, under the pictures of Removed Vantage Point | The size of Greg's short line, with the name at 15px |
 | A whole statement | `clamp(1.2rem, 1.9vw, 1.7rem)`, 500, under a small "Artist statement" at 15px in `--soft` |
 | A text about one picture | 17px |
 | The next series, at the foot of a page | `clamp(1.85rem, 4vw, 3.8rem)`, 500 |
@@ -65,6 +67,7 @@ Motion shows where something went, or what the words are about; it is never deco
 
 - A picture travels from the wall to its page and back, as one object.
 - Three series move in their own way, because of what they are: Steps of the Post Office unrolls like a staircase into one line; Good Trees grows up and branches into a formal grid; the Venice sunsets turn the white site into night.
+- Behind the pictures of Removed Vantage Point the white opens like cloud, and a sky drifts there slowly, without a horizon. Under the pictures it goes on through all the skies of the page, round and round, and their blues run through the words by David Lynch, which are about a story without an end. Only the color of the letters changes. When the visitor leaves, the cloud closes (`site/js/open-sky.js`).
 - The title of Nobody Shoots Film This Way is a strip of film. Chosen in the Series list, it is pulled out letter by letter and leaves by the left edge; in its gallery the film slides in from the left and turns into the heading from the first letter to the last. Opening the list from that gallery turns the heading back into film from the last letter to the first, and builds the title in the list the same way. It plays nowhere else (`site/js/film-transition.js`).
 - On the For the Eye page the messages stand in braille. "Translate the braille" turns the dots into the words, in colors from the picture; "Back to the braille" runs it backwards (`site/js/braille.js`).
 - The whole statement on the For the Eye page stands in braille, and five lines at a time turn into print where the visitor reads. The dots spread like ink into each letter and draw back into dots. "Read in print" shows all of it. "Read aloud" speaks it with a recorded AI voice, only when pressed, and the five lines follow the voice. It starts at the top or, for a visitor who has read on, at the lines in print (`site/js/statement/`).
@@ -72,7 +75,7 @@ Motion shows where something went, or what the words are about; it is never deco
 - On the smaller series pages each picture fades in once, as it is first scrolled to. No other page does that.
 - Small arrivals that belong to the design: the opening picture and its words fade in, the titles in the Series list rise 14px into place, a page fades in.
 - **Every text effect works in Helvetica Neue, Arial and Roboto.** This is Greg's rule for the whole site. To keep it, an effect measures the letters as the visitor's device draws them, and never counts on the widths, the heights or the line breaks of one font, because some phones let people choose yet another. Before you show Greg, try it in all three, at both sizes. In a test you can switch the font with an `@font-face` named "Helvetica Neue" that loads Roboto, or Arimo, which has Arial's widths; both are free. Helvetica Neue itself is only on Macs and iPhones.
-- With Reduce Motion on, everything arrives at once, and About is plain text without light.
+- With Reduce Motion on, everything arrives at once, About is plain text without light, and the sky of Removed Vantage Point stands still. Without WebGL that page is white.
 
 ## Always keep
 
