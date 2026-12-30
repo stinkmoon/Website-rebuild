@@ -7,6 +7,7 @@ import { BIG } from './hang.js';
 import { at } from './where.js';
 import { arrive } from './arrive.js';
 import { DUSK } from './dusk.js';
+import { OPEN_SKY } from './open-sky.js';
 import { STAIRS, stairs, stairFile } from './stairs.js';
 import { TREES, trees, treeItems } from './trees.js';
 import { NOTES } from './notes.js';
@@ -167,9 +168,18 @@ function treesPage(root) {
   root.append(head(TREES, facts(TREES)), ...said(TREES), rowsOf(TREES, treeItems, ROWS[TREES]));
 }
 
+// Under the pictures of Removed Vantage Point: words by David Lynch, never Greg's. Greg wrote them down from Lynch's MasterClass, chapter 3, at 2:37.
+// Word by word for the colour that runs through them (open-sky.js), and once in one piece for people who listen to the page.
+const LYNCH = 'All stories need a beginning. Where the middle is depends on where the end is, I guess. But in a continuing story there could be theoretically no end.';
+function lynch() {
+  const said = `“${LYNCH}”`, seen = el('span', { 'aria-hidden': 'true' }); said.split(' ').forEach((w, i) => seen.append(i ? ' ' : '', el('span', {}, w)));
+  return el('figure', { className: 'lynch' }, el('blockquote', {}, el('p', {}, el('span', { className: 'sr' }, said), seen)), el('figcaption', {}, 'David Lynch'));
+}
+
 export function renderPage(slug, root) {
   root.replaceChildren(); root.dataset.series = slug;
   const own = { 'ten-years': tenPage, 'check-ins': checksPage, 'counter-portraits': portraitsPage, [STAIRS]: stairsPage, [TREES]: treesPage }[slug]; own ? own(root) : singlesPage(slug, root);
+  if (slug === OPEN_SKY) root.append(lynch());
   const k = ORDER.indexOf(slug), next = ORDER[(k + 1) % ORDER.length];
   root.append(el('nav', { className: 'page-foot', 'aria-label': 'Next series' }, el('a', { className: 'next', href: '#page-' + next }, el('span', { className: 'next-word' }, 'Next series'), el('span', { className: 'next-name' }, seriesName(next))), el('a', { className: 'plain', href: '#index' }, 'Open the index')));
 }
