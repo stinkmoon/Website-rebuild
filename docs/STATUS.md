@@ -17,7 +17,6 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The daily pictures in shared links** haven't yet been seen to change by themselves. GitHub started the job by itself once, on December 28, 2026 at 7:13 PM, about six hours late, when the day's pictures were up already. None of the four morning tries of December 29 had started by 10 AM, so it was run by hand. Since then it tries every hour.
 - **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except `claude/project-thread-bstemw`: that was the test of the 10 Years job, and nothing in it is needed.
 
 ## The series, in the site's order
