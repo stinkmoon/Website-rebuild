@@ -39,7 +39,7 @@ const ROWS = [2, 2, 3, 1, 2, 4, 1, 2, 3, 1, 2, 1], EACH = ROWS.flatMap((n, r) =>
 const REACH = 1.7;                            // how far a picture on white keeps the sky away on the wall, in its own widths
 const SKIES = AIR.filter(Boolean), N = SKIES.length, ROUND = 7000;      // how long each sky takes in the round under the pictures
 
-const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(pointer: coarse)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = t => t * t * (3 - 2 * t);
 function rgb([l, c, h]) {                     // OKLCH to sRGB, 0 to 1
   const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
@@ -90,7 +90,7 @@ uniform float k, t, y0, still, size, reach, bar, level;
 uniform vec2 white[4];                        // from where to where the page has to be white
 uniform float round, words;                   // the round under the pictures: how far it is, and where it starts on the page
 uniform float at[${N}]; uniform vec3 deep[${N}], pale[${N}];      // the rows with a sky: where their middle is, and their two colours
-uniform float wall, near, drift; uniform vec4 box[${ON_WHITE.length}]; uniform vec2 spot[${M}]; uniform vec3 high[${M}], low[${M}];      // on the wall, 0 to 1: how far the sky reaches from a picture, the pictures on white, and the others with their two colours
+uniform float wall, near, drift, clock; uniform vec4 box[${ON_WHITE.length}]; uniform vec2 spot[${M}]; uniform vec3 high[${M}], low[${M}];      // on the wall, 0 to 1: how far the sky reaches from a picture, the pictures on white, and the others with their two colours
 out vec4 o;
 ${NOISE}
 void main() {
@@ -114,6 +114,7 @@ void main() {
 
   amount *= mix(1., smoothstep(0., .35, e / near), min(1., wall * 4.));      // coming from the page, the white goes ahead to where the pictures are about to hang
   float air = smoothstep(0., .9, 1.75 * clamp(e / near, 0., 1.) - cloud) * mix(1., .45, smoothstep(.45, .85, cloud)) * level;      // the same on the wall
+  air *= mix(1., smoothstep(0., 90. + 50. * a, s.y), clock);      // Safari on a phone keeps the part behind the clock plain white: the sky comes out of that white
 
   // The colour of the rows near the middle of the screen. The cloud bends this too, so no line runs across.
   float m = mix(y0 + V.y * .5, y, mix(.3, 1., still)) + (a * .6 + b * .4) * size * .45;
@@ -142,7 +143,7 @@ function setup() {
   for (const [type, src] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(p, s); }
   g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.warn('open-sky', g.getProgramInfoLog(p)); return; } g.useProgram(p);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(p, 'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
-  loc = Object.fromEntries(['V', 'k', 't', 'y0', 'still', 'size', 'reach', 'bar', 'level', 'white', 'at', 'deep', 'pale', 'round', 'words', 'wall', 'near', 'drift', 'box', 'spot', 'high', 'low'].map(n => [n, g.getUniformLocation(p, n)]));
+  loc = Object.fromEntries(['V', 'k', 't', 'y0', 'still', 'size', 'reach', 'bar', 'level', 'white', 'at', 'deep', 'pale', 'round', 'words', 'wall', 'near', 'clock', 'drift', 'box', 'spot', 'high', 'low'].map(n => [n, g.getUniformLocation(p, n)]));
   g.uniform3fv(loc.deep, SKIES.flatMap(a => rgb(a[0]))); g.uniform3fv(loc.pale, SKIES.flatMap(a => rgb(a[1])));
   g.uniform3fv(loc.high, IN_AIR.flatMap(i => rgb(EACH[i][0]))); g.uniform3fv(loc.low, IN_AIR.flatMap(i => rgb(EACH[i][1]))); gl = g;
 }
@@ -183,7 +184,7 @@ function paint() {
   const k = Math.min(1, Math.sqrt(3.6e5 / (w * h))), cw = Math.round(w * k), ch = Math.round(h * k), view = innerHeight; if (cw !== W || ch !== H) { canvas.width = W = cw; canvas.height = H = ch; }
   gl.viewport(0, 0, cw, ch); gl.uniform2f(loc.V, w, h); gl.uniform1f(loc.k, ch / h); gl.uniform1f(loc.t, still ? 60 : clock / 1000 + 60);
   const y = goal && !hung ? scrollY : left;    // while it closes, and on the wall, it stays as it was, whatever page comes next
-  gl.uniform1f(loc.wall, smooth(wall)); gl.uniform1f(loc.drift, still ? 0 : (y - shift) * .12);
+  gl.uniform1f(loc.wall, smooth(wall)); gl.uniform1f(loc.clock, +touch.matches); gl.uniform1f(loc.drift, still ? 0 : (y - shift) * .12);
   gl.uniform1f(loc.y0, still ? 0 : y); gl.uniform1f(loc.still, +still); gl.uniform1f(loc.level, smooth(level)); gl.uniform1f(loc.round, round);
   gl.uniform1f(loc.size, clamp(Math.sqrt(innerWidth * view) * .74, 300, 900)); gl.uniform1f(loc.reach, view * .62); gl.uniform1f(loc.bar, rest);
   gl.drawArrays(gl.TRIANGLES, 0, 3); last = scrollY;

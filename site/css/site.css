@@ -348,6 +348,8 @@ html.dusk[data-view=page] .top::before, html.dusk .arrival :is(.page-head, h1)::
 @supports (-webkit-touch-callout: none) { .sky-room:not(.still) canvas { -webkit-mask: linear-gradient(#000 calc(100% - 120px), transparent); mask: linear-gradient(#000 calc(100% - 120px), transparent); } }
 /* On the wall the sky is as tall as the wall, and the wall lets it through. */
 html:is([data-view=wall], [data-view=opening]) .sky-room canvas { height: 100%; } html.open-sky[data-view=wall] { --soft: var(--count); }
+/* Safari on a phone colours the part behind the clock itself, by the body's colour. So the body says white there, without painting it, and the sky comes out of that white (clock in open-sky.js). */
+@media (pointer: coarse) { html.open-sky[data-view=wall] body { background: #fff; -webkit-background-clip: text; background-clip: text; } }
 /* White behind the pictures that stand on white. These blocks scroll with the pictures. */
 .sky-room i { position: absolute; left: 0; right: 0; background: linear-gradient(transparent, #fff var(--m), #fff calc(100% - var(--m)), transparent); }
 /* Small words one step darker, a grey the site already has, so that they read as well on the sky as they did on white. */
