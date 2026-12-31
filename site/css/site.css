@@ -31,7 +31,7 @@ h1:focus-visible, h1:focus { outline: none; }
 
 /* If the script never starts, the plain index and the about page show themselves. */
 html:not(.js) .view { display: block !important; visibility: hidden; animation: plain 0s 4s forwards; }
-html:not(.js) :is(.view-wall, .view-page, .finder, .peek, .days, .numbers, .menu-button, .to-wall) { display: none !important; }
+html:not(.js) :is(.view-wall, .view-page:empty, .finder, .peek, .days, .numbers, .menu-button, .to-wall) { display: none !important; }
 html.js .sheets { display: none; }
 /* At the plain address the opening picture does not wait for the scripts. */
 html:not(.js)[data-view=opening] .view-opening, html:not(.js)[data-view=plain] .view { visibility: visible; animation: none; }

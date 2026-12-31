@@ -18,7 +18,8 @@ Files are in `site/`.
 | Colors, type, spacing | `css/site.css`, following [DESIGN.md](../DESIGN.md) |
 | The small pictures in the Index | `css/thumbs.css`, written from the picture list |
 | The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md). How About moves is in `js/about.js`, which goes by the order of its sentences |
-| The front page's title and description for Google | `FRONT` in `js/main.js`, **and** the same words on the Home page in liveBooks. The other titles are in `js/main.js` too; their one shared description is in `index.html` |
+| The front page's title and description for Google | `FRONT` in `js/main.js`, **and** the same words on the Home page in liveBooks. The titles of the galleries on the wall, About and the Index are in `js/main.js` too; their one shared description is in `index.html` |
+| The title and description of a series page for Google | `title` and `about` in `gdSeries`, at the top of `index.html`. See "Words for Google" below |
 | New pictures in 10 Years | A job adds them: `.github/workflows/ten-years.yml` runs `tools/pictures/ten_years_drive.py`, which uses `ten_years.py`. See "10 Years by itself" in [HOW-IT-RUNS.md](HOW-IT-RUNS.md) |
 | The order of Steps of the Post Office | `LINE` in `js/stairs.js` |
 | The order of Good Trees | `GROVE` in `js/trees.js`, with `SIZE` and `ALT` in the same order, **and** the three sheets in `a/trees/` made again in that order with `tools/pictures/good_trees.py` (its `ORDER`; needs Greg's 33 scans). Old sheets with a new order show the wrong small pictures, and the check can't see it. Scans 394 and 375 stay side by side, in that order, in one row |
@@ -30,6 +31,14 @@ Files are in `site/`.
 - The opening names Blueberreyes and its year once more, in `index.html`.
 - Some For the Eye titles come up in Greg's sentences in `js/notes.js`. Don't reword those; ask Greg.
 
+### Words for Google
+
+Google can keep a page as it stands before the scripts in `js/` have run, and then every series page looked the same to it. So `gdSeries` at the top of `index.html` holds, for each series, a title, a description and the text of its page. On the real site a series address puts them in place while the page is still being read, and leaves out what belongs to other pages; `js/main.js` first puts everything back. Visitors see the difference only in the title of the browser tab, or when the scripts don't come.
+
+- `title` and `about`: Greg approves the words. Change them only there.
+- `name`, `facts` and `text` repeat the series page. After a change to a statement or to the years, change them there too: `node tools/check.mjs` says when they differ. For Steps of the Post Office and Sunsets in Venice, `text` is "Statement coming soon." until there is a statement.
+- A new series needs an entry of its own.
+
 ### The order of the series
 
 `ORDER` in `js/layout.js` moves the wall, the Series list, the next-series links, the choice of series in the Index and the single pictures there. (The eight of For the Eye stay with Still lifes in the Index.) 10 Years stays first.
@@ -38,7 +47,7 @@ The five long series at the foot of the Index are placed by hand: the three sect
 
 ### A new statement
 
-Add one entry to `js/words.js`, named after the series, such as `"steps-of-the-post-office-statement"`, with Greg's exact words. `\n\n` starts a new paragraph. The page then shows it and drops "Statement coming soon." by itself.
+Add one entry to `js/words.js`, named after the series, such as `"steps-of-the-post-office-statement"`, with Greg's exact words. `\n\n` starts a new paragraph. The page then shows it and drops "Statement coming soon." by itself. Put the same words in `text` of that series in `gdSeries` at the top of `index.html`, one entry for each paragraph.
 
 The For the Eye statement also has braille dots and a recording. Before you change a word of it, read the row `statement/` under "All scripts".
 
