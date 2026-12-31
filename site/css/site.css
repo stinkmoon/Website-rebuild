@@ -329,7 +329,13 @@ html.growing :is(.dock, .facts-line) { opacity: 0 !important; transition: none !
 body { position: relative; }
 .dusk-room { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; display: none; } html.dusk .dusk-room { display: block; }
 .dusk-room canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; background: linear-gradient(#0d0a12, #3d2748 45%, #6b3048 72%, #833f34 92%, #4a2526); }
-html.dusk body { background: none !important; }          /* dusk.js puts the plain colour on the page itself, behind the sky */
+html.dusk body { isolation: isolate; }          /* dusk.js puts the plain colour on the page and on the body, and the sky lies on top of both. Safari on iPhone fills the space behind the clock and behind its toolbar by the body's colour, and takes a body without one for white */
+/* There the sky melts into that plain colour at both ends, so no edge shows. The bar names the same colour and doesn't paint it: Safari asks a bar that sticks to the top first. */
+@supports (-webkit-touch-callout: none) {
+  .dusk-room canvas { -webkit-mask: linear-gradient(transparent, #000 60px, #000 calc(100% - 120px), transparent); mask: linear-gradient(transparent, #000 60px, #000 calc(100% - 120px), transparent); }
+  html:is([data-view=wall], [data-view=opening]) .dusk-room canvas { height: 100%; }
+  html.dusk[data-view=page] .top { background: var(--paper); -webkit-background-clip: text; background-clip: text; }
+}
 html.night { --sky: #9dbbf7; color-scheme: dark; }
 /* Where pictures pass under resting words, the sky there goes soft and dark instead of white. The blur sits on its own layer: on the bar itself it would hold the menu inside the bar. */
 html.dusk .top, html.dusk .list :is(th, thead), html.dusk .day-years { background: none; }

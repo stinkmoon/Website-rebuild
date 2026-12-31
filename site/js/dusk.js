@@ -75,14 +75,20 @@ export function wear(look, open = -1) {
   const a = look[3], had = now[3] > 0; now = a > .002 ? [...look] : [...look.slice(0, 3), 0]; if (!now[3] && !had) return;
   if (!now[3]) {
     cancelAnimationFrame(raf); raf = 0; for (const [n] of WORDS) root.style.removeProperty(n); root.style.removeProperty('--paper'); root.style.removeProperty('--ground');
-    root.classList.remove('dusk', 'night'); canvas.width = canvas.height = 1; return;
+    root.classList.remove('dusk', 'night'); canvas.width = canvas.height = 1; forget(); return;
   }
   if (!room) build(); if (near !== open) { near = open; if (calm.matches && sky) { sky = goal(); paint(); } }
-  if (!had) { root.classList.add('dusk'); sky = goal(); before = 0; paint(); if (!calm.matches) raf = requestAnimationFrame(turn); }
+  if (!had) { root.classList.add('dusk'); forget(); sky = goal(); before = 0; paint(); if (!calm.matches) raf = requestAnimationFrame(turn); }
   room.style.opacity = a > .998 ? '' : a.toFixed(3);
   const light = lerp(.299 * look[0] + .587 * look[1] + .114 * look[2], 45, a), k = smooth((150 - light) / 40);      // the words change over quickly, half way
   for (const [n, day, night] of WORDS) root.style.setProperty(n, css(mix(day, night, k))); root.style.setProperty('--paper', css(look)); root.style.setProperty('--ground', css(look));
   root.classList.toggle('night', k > .5);
+}
+// Safari on iPhone keeps the colour of the bar of the last page behind the clock, also on the wall, for as long as that bar is there. So when the light
+// changes on the wall, the bar goes for two frames, and Safari looks at the page again.
+function forget() {
+  const bar = document.querySelector('.top'); if (!CSS.supports('-webkit-touch-callout', 'none') || !/wall|opening/.test(root.dataset.view) || bar.contains(document.activeElement)) return;
+  bar.style.display = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.display = ''; }));
 }
 export const look = () => [...now];
 export const LOOKS = { day: [...DAY, 0], dusk: [...DEEP, 1] };
