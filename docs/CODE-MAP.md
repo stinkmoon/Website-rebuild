@@ -62,7 +62,7 @@ Greg's single line breaks (`\n`) show only on Good Trees, through the `good-tree
 | `index-view.js`, `frame.js` | The Index and its small preview |
 | `time.js`, `days.js` | Stepping through the days in 10 Years and Check Ins |
 | `stairs.js`, `dusk.js`, `trees.js` | Own motions of Steps of the Post Office, Sunsets in Venice, Good Trees |
-| `open-sky.js` | The drifting sky behind the page of Removed Vantage Point, and the color that runs through the words by David Lynch (`LYNCH` in `pages.js`). `AIR` has one sky for each row, or nothing for a row on white: if the rows of that series change (`ROWS` in `pages.js`), change `AIR` with them. The MIT notice in it stays word for word |
+| `open-sky.js` | The drifting sky behind the page of Removed Vantage Point, and the color that runs through the words by David Lynch (`LYNCH` in `pages.js`). `AIR` has one sky for each row, or nothing for a row on white: if the rows of that series change (`ROWS` in `pages.js`), change `AIR` with them. `under()` gives the page the plain color of the sky, for the part behind Safari's toolbar that the drawing doesn't reach. The MIT notice in it stays word for word |
 | `film-transition.js`, `film.js` | The title of Nobody Shoots Film This Way as a strip of film, between the Series list and its gallery. `FOLDS` in `film.js` has only this title's letters: a letter without a fold means no film. `film.js` is asked for by name, which the check can't see. The MIT notice in it stays word for word |
 
 ## Pictures

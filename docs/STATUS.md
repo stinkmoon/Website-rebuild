@@ -17,7 +17,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except four: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed; `claude/project-thread-4rj6hd`, the front page words for Google, which are live; `claude/project-thread-o23w3x`, the longer Check Ins statement, which is live; and `claude/removed-vantage-point-sky`, the sky of Removed Vantage Point, which is live.
+- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except five: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed; `claude/project-thread-4rj6hd`, the front page words for Google, which are live; `claude/project-thread-o23w3x`, the longer Check Ins statement, which is live; and `claude/removed-vantage-point-sky` and `claude/sky-behind-iphone-toolbar`, the sky of Removed Vantage Point, which is live.
 
 ## The series, in the site's order
 
@@ -68,6 +68,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-30 22:06 | Removed Vantage Point: on an iPhone the sky goes on behind Safari's address bar, where it left a white strip | `d1f5237` |
 | 2026-12-30 15:48 | Removed Vantage Point: a sky drifts behind its page, in the blues of its pictures, and closes to white behind the seven that stand on white. The statement is longer, and words by David Lynch stand under the pictures | `65ee00a` |
 | 2026-12-30 15:41 | Check Ins: a longer artist statement, three paragraphs, in the size of the other whole statements. It replaces the short text | `01b7bc6` |
 | 2026-12-30 10:12 | The front page has its own title and description for Google. Every other page keeps the ones it had. Nothing in the pages themselves looks different | `c311a96` |
