@@ -3,7 +3,11 @@
 //
 // Seven pictures stand on white and melt into the white page. Round them the cloud is closed: the page there is plain white, always.
 // Two things see to it: the drawing itself ("amount" below is nothing there), and white blocks in the page that scroll with the pictures,
-// for a phone that scrolls faster than it draws. The page does this alone: opened on the wall, the gallery stays white.
+// for a phone that scrolls faster than it draws.
+//
+// The gallery opened on the wall hangs in the same air. There it is the pictures themselves that give the sky: each one the air round it, and white round
+// the seven. The wall says how much of it there is (wall.js), so it comes and goes with every move, and it can be stopped and turned round with it.
+// Between the wall and the page the cloud stays the same cloud. Only where it opens, and its colours, pass from the one to the other.
 // If the rows of this series change (ROWS in pages.js), AIR below has to change with them.
 //
 // Under the pictures stand words by David Lynch: "... in a continuing story there could be theoretically no end." So here the sky does not
@@ -30,6 +34,9 @@ const AIR = [
   [[.93, .006, 250], [.97, .002, 250]],       // 22, 23: dark water
   [[.84, .064, 256], [.94, .02, 260]],        // 24: Rochester
 ];
+// The same for each picture, on the wall: the seven on white, and the sky of every other one. ROWS: how many pictures stand in each row above.
+const ROWS = [2, 2, 3, 1, 2, 4, 1, 2, 3, 1, 2, 1], EACH = ROWS.flatMap((n, r) => Array(n).fill(AIR[r])), ON_WHITE = EACH.flatMap((a, i) => a ? [] : [i]), IN_AIR = EACH.flatMap((a, i) => a ? [i] : []), M = IN_AIR.length;
+const REACH = 1.7;                            // how far a picture on white keeps the sky away on the wall, in its own widths
 const SKIES = AIR.filter(Boolean), N = SKIES.length, ROUND = 7000;      // how long each sky takes in the round under the pictures
 
 const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,20 +86,22 @@ float psrdnoise(vec2 x, float alpha, out vec2 gradient) {
 const FS = `#version 300 es
 precision highp float;
 uniform vec2 V;                               // the size of what is drawn, in px of the page
-uniform float k, t, y0, far, still, size, reach, bar, level;
+uniform float k, t, y0, still, size, reach, bar, level;
 uniform vec2 white[4];                        // from where to where the page has to be white
 uniform float round, words;                   // the round under the pictures: how far it is, and where it starts on the page
 uniform float at[${N}]; uniform vec3 deep[${N}], pale[${N}];      // the rows with a sky: where their middle is, and their two colours
+uniform float wall, near, drift; uniform vec4 box[${ON_WHITE.length}]; uniform vec2 spot[${M}]; uniform vec3 high[${M}], low[${M}];      // on the wall, 0 to 1: how far the sky reaches from a picture, the pictures on white, and the others with their two colours
 out vec4 o;
 ${NOISE}
 void main() {
   vec2 s = vec2(gl_FragCoord.x, k * V.y - gl_FragCoord.y) / k;      // px on the screen, from the top left
-  float y = s.y + y0, d = 1e5;                                      // px down the page
+  float y = s.y + y0, d = 1e5, e = 1e5;                             // px down the page
   for (int i = 0; i < 4; i++) if (white[i].y > white[i].x) d = min(d, max(white[i].x - y, y - white[i].y));
-  if (d <= 0. || level <= 0.) { o = vec4(1.); return; }
+  if (wall > 0.) for (int i = 0; i < ${ON_WHITE.length}; i++) e = min(e, length(max(max(box[i].xy - s, s - box[i].zw), 0.)));
+  if (level <= 0. || (d <= 0. || wall >= 1.) && (e <= 0. || wall <= 0.)) { o = vec4(1.); return; }
 
   // Three layers of cloud, the smaller ones carried by the larger. The grid they are made on is turned, so that nothing lies level.
-  vec2 p = mat2(.86, .51, -.51, .86) * (s + vec2(0., y0 * far)) / size, g1, g2, g3;
+  vec2 p = mat2(.86, .51, -.51, .86) * (s + vec2(0., drift)) / size, g1, g2, g3;
   float a = psrdnoise(p + vec2(t * .010, t * .006), t * .045, g1);
   float b = psrdnoise(p * 1.6 + g1 * .05 + vec2(7.3 - t * .008, t * .011), 2. - t * .06, g2);
   float c = psrdnoise(p * 2.7 + g1 * .04 + g2 * .02 + vec2(t * .012, 3.1), t * .08, g3);
@@ -103,6 +112,9 @@ void main() {
   float top = smoothstep(0., 60. + .36 * V.y * clamp(.5 + .6 * a, 0., 1.), s.y - bar - 24.);      // it comes out of the white of the top bar, or of the title that rests under it: here sooner, there later
   float amount = open * mix(1., .45, smoothstep(.45, .85, cloud)) * mix(top, 1., still) * level;
 
+  amount *= mix(1., smoothstep(0., .35, e / near), min(1., wall * 4.));      // coming from the page, the white goes ahead to where the pictures are about to hang
+  float air = smoothstep(0., .9, 1.75 * clamp(e / near, 0., 1.) - cloud) * mix(1., .45, smoothstep(.45, .85, cloud)) * level;      // the same on the wall
+
   // The colour of the rows near the middle of the screen. The cloud bends this too, so no line runs across.
   float m = mix(y0 + V.y * .5, y, mix(.3, 1., still)) + (a * .6 + b * .4) * size * .45;
   vec3 hi = deep[0], lo = pale[0];
@@ -110,13 +122,19 @@ void main() {
   vec3 rh = vec3(0.), rl = vec3(0.); float f = mod(round + (a * .6 + b * .4) * 1.1, float(${N}));
   for (int i = 0; i < ${N}; i++) { float u = abs(f - float(i)); u = max(0., 1. - min(u, float(${N}) - u)); rh += deep[i] * u; rl += pale[i] * u; }
   float on = smoothstep(words - .15 * V.y, words + .35 * V.y, m); hi = mix(hi, rh, on); lo = mix(lo, rl, on);
-  vec3 sky = mix(lo, hi, smoothstep(.12, .78, depth));
+  float deeper = smoothstep(.12, .78, depth); vec3 sky = mix(vec3(1.), mix(lo, hi, deeper), amount);
+  if (wall > 0.) {                            // each picture colours the air round it, and the cloud carries that on a little
+    vec3 h = vec3(0.), l = vec3(0.); float sum = 0.; vec2 q = s + vec2(a * .6 + b * .4, b * .6 - a * .4) * near * .3;
+    for (int i = 0; i < ${M}; i++) { vec2 v = (q - spot[i]) / near * 1.6; float w = .12 + dot(v, v); w = 1. / (w * w); sum += w; h += high[i] * w; l += low[i] * w; }
+    sky = mix(sky, mix(vec3(1.), mix(l, h, deeper) / sum, air), wall); amount = mix(amount, air, wall);
+  }
   float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));      // finer than one step of colour: no bands
-  o = vec4(amount > 0. ? mix(vec3(1.), sky, amount) + (n - .5) / 255. : vec3(1.), 1.);
+  o = vec4(amount > 0. ? sky + (n - .5) / 255. : vec3(1.), 1.);
 }`;
 
+let hung = null, wall = 0;                    // on the wall: where the pictures are now; and how far the sky has passed from the page to the wall, 0 to 1
 let page = null, room = null, canvas = null, gl = null, loc = {}, zones = [], raf = 0, before = 0, last = -1, clock = 0, level = 0, goal = 0, watch = null, W = 0, H = 0;
-let story = null, spans = [], from = 1e9, round = N - 1, told = -1, rest = 64, left = 0;      // the words under the pictures; the round goes on from the sky of the last picture
+let story = null, spans = [], from = 1e9, round = N - 1, told = -1, rest = 64, left = 0, shift = 0;      // the words under the pictures; the round goes on from the sky of the last picture
 
 function setup() {
   gl = null; const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' }); if (!g) return;
@@ -124,8 +142,9 @@ function setup() {
   for (const [type, src] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(p, s); }
   g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.warn('open-sky', g.getProgramInfoLog(p)); return; } g.useProgram(p);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(p, 'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
-  loc = Object.fromEntries(['V', 'k', 't', 'y0', 'far', 'still', 'size', 'reach', 'bar', 'level', 'white', 'at', 'deep', 'pale', 'round', 'words'].map(n => [n, g.getUniformLocation(p, n)]));
-  g.uniform3fv(loc.deep, SKIES.flatMap(a => rgb(a[0]))); g.uniform3fv(loc.pale, SKIES.flatMap(a => rgb(a[1]))); gl = g;
+  loc = Object.fromEntries(['V', 'k', 't', 'y0', 'still', 'size', 'reach', 'bar', 'level', 'white', 'at', 'deep', 'pale', 'round', 'words', 'wall', 'near', 'drift', 'box', 'spot', 'high', 'low'].map(n => [n, g.getUniformLocation(p, n)]));
+  g.uniform3fv(loc.deep, SKIES.flatMap(a => rgb(a[0]))); g.uniform3fv(loc.pale, SKIES.flatMap(a => rgb(a[1])));
+  g.uniform3fv(loc.high, IN_AIR.flatMap(i => rgb(EACH[i][0]))); g.uniform3fv(loc.low, IN_AIR.flatMap(i => rgb(EACH[i][1]))); gl = g;
 }
 
 // Where everything stands: the white rows with their captions, and the middle of each row that has a sky.
@@ -156,15 +175,16 @@ function under(at) {
   }
   room.style.background = `linear-gradient(${stops})`; ends();
 }
-function ends() { const low = !!goal && from < 1e9 && scrollY + innerHeight > from ? css(ROUNDS) : ''; if (root.style.backgroundColor !== low.replaceAll(' ', ', ')) root.style.backgroundColor = low; }
+function ends() { const low = hung ? css(blend([1, 1, 1], hung.foot, hung.air)) : !!goal && from < 1e9 && scrollY + innerHeight > from ? css(ROUNDS) : ''; if (root.style.backgroundColor !== low.replaceAll(' ', ', ')) root.style.backgroundColor = low; }
 
 function paint() {
-  if (!gl || !page) return; const still = calm.matches; room.classList.toggle('still', still);
+  if (!gl || !page && !hung) return; const still = calm.matches; room.classList.toggle('still', still);
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
   const k = Math.min(1, Math.sqrt(3.6e5 / (w * h))), cw = Math.round(w * k), ch = Math.round(h * k), view = innerHeight; if (cw !== W || ch !== H) { canvas.width = W = cw; canvas.height = H = ch; }
   gl.viewport(0, 0, cw, ch); gl.uniform2f(loc.V, w, h); gl.uniform1f(loc.k, ch / h); gl.uniform1f(loc.t, still ? 60 : clock / 1000 + 60);
-  const y = goal ? scrollY : left;             // while it closes it stays as it was, whatever page comes next
-  gl.uniform1f(loc.y0, still ? 0 : y); gl.uniform1f(loc.far, still ? 0 : .12); gl.uniform1f(loc.still, +still); gl.uniform1f(loc.level, smooth(level)); gl.uniform1f(loc.round, round);
+  const y = goal && !hung ? scrollY : left;    // while it closes, and on the wall, it stays as it was, whatever page comes next
+  gl.uniform1f(loc.wall, smooth(wall)); gl.uniform1f(loc.drift, still ? 0 : (y - shift) * .12);
+  gl.uniform1f(loc.y0, still ? 0 : y); gl.uniform1f(loc.still, +still); gl.uniform1f(loc.level, smooth(level)); gl.uniform1f(loc.round, round);
   gl.uniform1f(loc.size, clamp(Math.sqrt(innerWidth * view) * .74, 300, 900)); gl.uniform1f(loc.reach, view * .62); gl.uniform1f(loc.bar, rest);
   gl.drawArrays(gl.TRIANGLES, 0, 3); last = scrollY;
 }
@@ -178,38 +198,56 @@ function tint() {
 }
 // How far down the page stays white: to the end of the top bar, and to the end of the title for as long as it rests there over the pictures.
 function resting(dt) {
-  const small = innerWidth < 760, bar = small ? 52 : 64, head = page.querySelector(small ? '.arrival h1' : '.arrival .page-head'), goal = head && scrollY > 6 ? Math.max(bar, head.getBoundingClientRect().bottom - 24) : bar;
+  const small = innerWidth < 760, bar = small ? 52 : 64, head = !hung && page?.querySelector(small ? '.arrival h1' : '.arrival .page-head'), goal = head && scrollY > 6 ? Math.max(bar, head.getBoundingClientRect().bottom - 24) : bar;
   rest = goal < rest ? Math.max(goal, rest - dt * 1.2) : rest + (goal - rest) * (1 - Math.exp(-dt / 120));
 }
 // About thirty times a second, which is plenty for something this slow, and at once when the page is scrolled.
 function turn(t) {
-  raf = requestAnimationFrame(turn); if (before && t - before < 30 && scrollY === last && level === goal) return;
+  raf = requestAnimationFrame(turn); if (before && t - before < 30 && (hung || scrollY === last) && level === goal && wall === +!!hung) return;
   const dt = before ? Math.min(100, t - before) : 0; before = t; clock += dt; if (goal) resting(dt);
   if (level !== goal) level = goal ? Math.min(1, level + dt / 1400) : Math.max(0, level - dt / 700);
   if (!level && !goal) return end();
+  if (goal && wall !== +!!hung) wall = hung ? Math.min(1, wall + dt / 900) : Math.max(0, wall - dt / 900);
   if (goal && story && scrollY + innerHeight > from) { round = (round + dt / ROUND) % N; if (Math.abs(round - told) > .015) tint(); }
   paint();
 }
 function start() {
   cancelAnimationFrame(raf); raf = 0; before = 0;
-  if (calm.matches) { level = goal; rest = 64; goal ? measure() : end(); } else { measure(); raf = requestAnimationFrame(turn); }
+  if (calm.matches) { level = goal; wall = +!!hung; rest = 64; goal ? hung ? paint() : measure() : end(); } else { measure(); raf = requestAnimationFrame(turn); }
 }
-function end() { cancelAnimationFrame(raf); raf = 0; level = 0; root.classList.remove('open-sky'); page = null; canvas.width = canvas.height = W = H = 1; }
+function end() { cancelAnimationFrame(raf); raf = 0; level = 0; root.classList.remove('open-sky'); page = hung = null; wall = shift = 0; room.style.background = root.style.backgroundColor = ''; canvas.width = canvas.height = W = H = 1; }
 
 // The sky opens behind this page. close() lets the cloud close again, or takes the sky away at once: cut.
 // main.js calls open() once the page stands, and close() before the next one does.
+function build() {
+  room = document.createElement('div'); room.className = 'sky-room'; room.setAttribute('aria-hidden', 'true'); canvas = document.createElement('canvas'); room.append(canvas); document.body.prepend(room);
+  try { setup(); } catch { gl = null; }
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; root.classList.remove('open-sky'); root.style.backgroundColor = ''; });
+  canvas.addEventListener('webglcontextrestored', () => { setup(); if (gl && (page || hung)) { root.classList.add('open-sky'); W = H = 0; start(); } });
+  calm.addEventListener('change', () => (page || hung) && start()); addEventListener('scroll', () => { root.classList.toggle('sunk', scrollY > 6); ends(); }, { passive: true });
+}
 export function open(el) {
-  if (!room) {
-    room = document.createElement('div'); room.className = 'sky-room'; room.setAttribute('aria-hidden', 'true'); canvas = document.createElement('canvas'); room.append(canvas); document.body.prepend(room);
-    try { setup(); } catch { gl = null; }
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; root.classList.remove('open-sky'); root.style.backgroundColor = ''; });
-    canvas.addEventListener('webglcontextrestored', () => { setup(); if (gl && page) { root.classList.add('open-sky'); W = H = 0; start(); } });
-    calm.addEventListener('change', () => page && start()); addEventListener('scroll', () => { root.classList.toggle('sunk', scrollY > 6); ends(); }, { passive: true });
-  }
-  if (!gl) return; page = el; goal = 1; root.classList.add('open-sky'); root.classList.toggle('sunk', scrollY > 6);
+  if (!room) build(); if (!gl) return; if (hung) { shift = scrollY - left + shift; hung = null; rest = innerWidth < 760 ? 52 : 64; } page = el; goal = 1; root.classList.add('open-sky'); root.classList.toggle('sunk', scrollY > 6);
   watch?.disconnect(); watch = new ResizeObserver(measure); watch.observe(el); story = el.querySelector('.lynch'); spans = [...el.querySelectorAll('.lynch [aria-hidden] span')]; tint(); start();
 }
 export function close(cut) {
-  if (!page) return; goal = 0; left = scrollY; watch?.disconnect(); watch = null; story = null; from = 1e9; room.style.background = ''; ends(); room.querySelectorAll('i').forEach(n => n.remove());
+  if (!page && !hung) return; goal = 0; if (hung) hung = { ...hung, air: 0 }; else loose(); room.style.background = ''; ends();
   if (cut || calm.matches) end();
 }
+function loose() { left = scrollY; watch?.disconnect(); watch = null; story = null; from = 1e9; room.querySelectorAll('i').forEach(n => n.remove()); }
+
+// On the wall. air: how much of the sky shows there now, 0 to 1; D: where every picture is, from place o on (see wall.js). Says whether there is a sky at all.
+// The wall lies over the sky and lets it through. The page gives the sky over to it as it is, and takes it back in the same way.
+export function hang(air, D, o) {
+  if (!(air > .002)) { if (hung || page) end(); return false; } if (!room) build(); if (!gl) return false;
+  const fresh = !hung, at = i => (o + i) * 5; if (fresh && !page) { level = wall = 1; left = 0; } page = null; goal = 1; root.classList.add('open-sky');
+  const wide = Math.max(...IN_AIR.map(i => D[at(i) + 2])), foot = Math.max(...IN_AIR.map(i => D[at(i) + 1])), last = IN_AIR.filter(i => D[at(i) + 1] > foot - wide * .4).map(i => PLAIN[SKIES.indexOf(EACH[i])]), m = Math.min(10, wide * .06);
+  hung = { air, foot: last[0].map((_, k) => last.reduce((t, c) => t + c[k], 0) / last.length) };
+  gl.uniform1f(loc.near, Math.max(60, wide * REACH)); gl.uniform4fv(loc.box, ON_WHITE.flatMap(i => [D[at(i)] - m, D[at(i) + 1] - m, D[at(i)] + D[at(i) + 2] + m, D[at(i) + 1] + D[at(i) + 3] + m])); gl.uniform2fv(loc.spot, IN_AIR.flatMap(i => [D[at(i)] + D[at(i) + 2] / 2, D[at(i) + 1] + D[at(i) + 3] / 2]));
+  room.style.background = css(hung.foot); ends(); if (fresh) start(); else paint(); return true;
+}
+// The page hands the sky to the wall, before it goes itself: how much there is. taken: how much the wall let through when it is left for a page.
+export function given() {
+  if (!gl || !hung && !(page && goal)) return 0; if (!hung) { loose(); page = null; hung = { air: 1, foot: ROUNDS }; if (calm.matches) wall = 1; } return 1;
+}
+export function taken(air) { if (hung) level = Math.min(level, air); }

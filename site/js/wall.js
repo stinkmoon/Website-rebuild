@@ -15,6 +15,7 @@ import { tick, want, pump, ready, onTile, sourcesFor, useCard, waited, forget, h
 import { gridOf } from './days.js';
 import { TONES } from './hang.js';
 import { DUSK, LOOKS, wear } from './dusk.js';
+import { OPEN_SKY, hang } from './open-sky.js';
 import { STAIRS, LAND, UNROLL, ROLL, measureLine, placeLine, unroll, othersAt } from './stairs.js';
 import { GROW, SINK, grow } from './trees.js';
 
@@ -39,7 +40,7 @@ export class Wall {
     this.blocks = makeBlocks(); this.by = Object.fromEntries(this.blocks.map(b => [b.slug, b]));
     let n = 0; for (const b of this.blocks) { b.o = n; if (b.day) b.hand = { i: 0 }; n += b.count; b.tone = typeof TONES[b.slug] === 'string' ? () => rgb(TONES[b.slug]) : i => rgb(TONES[b.slug][i]); } this.N = n;
     [this.D, this.PA, this.PB, this.snap] = [0, 0, 0, 0].map(() => new Float32Array(n * 5));
-    this.S = { lv: 'wall', g: still() }; this.T = null; this.active = false; this.pointers = new Map(); this.bg = WHITE;
+    this.S = { lv: 'wall', g: still() }; this.T = null; this.active = false; this.pointers = new Map(); this.bg = WHITE; this.sky = 0;
     this.card = renderer(canvas, () => { forget(); this.ask(); }); useCard(this.card);
     const dot = c => { const o = document.createElement('canvas'); o.width = o.height = 4; const x = o.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 4, 4); const f = { img: o, w: 4, h: 4 }; this.card.load(f); return f; };
     this.white = dot('#fff'); this.ink = dot('#16181c'); this.dot = dot;
@@ -178,7 +179,7 @@ export class Wall {
       if (from.box) { const n = this.blocks[next.b].o + from.i; this.snap.set([from.box.left, from.box.top, from.box.width, from.box.height, 1], n * 5); }
     } else if (T) this.snap.set(this.D);
     const old = copy(s), r = clamp(this.scale(next) / this.scale(old), 1 / 60, 60);
-    this.T = { A: from || T ? null : old, t: 0, tv: v, r: Math.abs(Math.log(r)) < .08 ? 1 : r, hand, tone: from || T ? [...this.bg] : null, was: old, w: (Math.abs(Math.log(r)) > 2.4 ? 7.4 : 8.6) * slow, lead: from?.i != null ? this.blocks[next.b].o + from.i : -1 };
+    this.T = { A: from || T ? null : old, t: 0, tv: v, r: Math.abs(Math.log(r)) < .08 ? 1 : r, hand, tone: from || T ? [...this.bg] : null, sky: this.sky, was: old, w: (Math.abs(Math.log(r)) > 2.4 ? 7.4 : 8.6) * slow, lead: from?.i != null ? this.blocks[next.b].o + from.i : -1 };
     if (this.T.A && (old.lv === 'wall' && next.lv === 'line' || old.lv === 'line' && next.lv === 'wall')) this.T.clock = next.lv === 'line' ? UNROLL : ROLL;      // the stairs keep their own time
     else if (this.T.A && old.lv !== next.lv && [old, next].some(q => q.lv === 'wall') && [old, next].some(q => this.isGrove(q))) this.T.clock = next.lv === 'field' ? GROW : SINK;      // and so do the trees
     this.S = next; this.on.go?.(next); this.ask();
@@ -211,7 +212,7 @@ export class Wall {
     if (s.lv !== 'pic' && s.lv !== 'field') return false;
     const key = s.lv === 'pic' ? 'd' : 'b', to = clamp(s[key] + n, 0, end); this.stir();
     if (to !== s[key]) {
-      if (s.g.k > 1.02) { this.snap.set(this.D); this.T = { A: null, t: 0, tv: 0, r: 1, tone: [...this.bg], was: copy(s), w: 10, lead: -1 }; }      // zoomed in: glide out and over at once
+      if (s.g.k > 1.02) { this.snap.set(this.D); this.T = { A: null, t: 0, tv: 0, r: 1, tone: [...this.bg], sky: this.sky, was: copy(s), w: 10, lead: -1 }; }      // zoomed in: glide out and over at once
       if (s.lv === 'field' && this.blocks[to].kind === 'stairs') { this.blocks[s.b].slide = this.whole(s).y; const next = { ...this.state('line', STAIRS), page: s.page, pagev: v }; this.S = next; this.on.go?.(next, true); this.on.moved?.(next, 'on'); if (calm.matches) next.page = null; this.ask(); return true; }
       if (s.lv === 'field' && !calm.matches) this.blocks[s.b].slide = this.whole(s).y; s.g = s.lv === 'field' ? this.rest(this.blocks[to]) : still(); s[key] = to; if (s.lv === 'field') s.fg = null; this.on.go?.(s, true); this.on.moved?.(s, 'on');
     }
@@ -404,11 +405,17 @@ export class Wall {
     if (s.lv !== 'pic') return WHITE; const b = this.blocks[s.b], f = Math.floor(s.page), a = b.tone(b.seq[clamp(f, 0, b.count - 1)]), c = b.tone(b.seq[clamp(f + 1, 0, b.count - 1)]), t = smooth(s.page - f);
     return blend([...blend(a, c, t), b.slug === DUSK ? HALF : 0], home(s.b), s.peek || 0);
   }
+  // How much of the open sky there is: all of it behind the gallery of Removed Vantage Point, none anywhere else (see open-sky.js).
+  air(s) {
+    const home = k => +(this.blocks[k]?.slug === OPEN_SKY); if (s.lv === 'pic') return home(s.b) * (s.peek || 0); if (s.lv !== 'field' && !(s.lv === 'line' && s.page != null)) return 0;
+    const f = Math.floor(s.page); return lerp(home(f), home(f + 1), s.page - f) * (1 - (s.peek || 0));
+  }
   draw(now) {
     const { D, card, px, T, S } = this, blocks = this.blocks; this.fading = false;
     const t = T ? smooth(T.t) : 1, to = this.tone(S), old = T && (T.tone || this.tone(T.A)); this.bg = T ? to.map((v, k) => lerp(old[k], v, t)) : to;
     const open = S.lv === 'pic' && blocks[S.b].slug === DUSK ? blocks[S.b].seq[S.d] : -1, dusk = this.bg[3] > .002;
-    card.begin(...this.bg.slice(0, 3).map(Math.round), dusk ? 0 : 1); wear(this.bg, open);
+    this.sky = T ? lerp(T.tone ? T.sky : this.air(T.A), this.air(S), t) : this.air(S); if (!hang(this.sky, D, this.by[OPEN_SKY].o)) this.sky = 0;
+    card.begin(...this.bg.slice(0, 3).map(Math.round), dusk ? 0 : 1 - this.sky); wear(this.bg, open);
     // On top: the picture you open, or come back from.
     const top = []; for (const s of this.ringed ? [] : [T && (T.A || T.was), S]) if (s && s.b != null) { if (s.lv === 'pic') top.push(blocks[s.b].o + blocks[s.b].seq[s.d]); if (s.lv === 'day') top.push(blocks[s.b].o + blocks[s.b].hand.i); if (s.lv === 'field' && blocks[s.b].slug === FRAMED) top.push(blocks[s.b].o); }
     if (T && T.lead >= 0) top.push(T.lead);

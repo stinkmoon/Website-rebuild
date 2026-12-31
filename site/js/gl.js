@@ -54,7 +54,7 @@ export class Card {
     f.tex = t; f.img.close?.(); f.img = null; this.bound = null;
   }
   drop(f) { if (f.tex) this.gl.deleteTexture(f.tex); f.tex = null; }
-  // a: 1 for a plain ground, 0 for none, where the sky behind the wall shows (see dusk.js).
+  // a: 1 for a plain ground, 0 for none, where the sky behind the wall shows (see dusk.js and open-sky.js).
   begin(r, g, b, a = 1) {
     const { gl, canvas } = this; this.n = 0; this.runs.length = 0;
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(r / 255 * a, g / 255 * a, b / 255 * a, a); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -84,7 +84,7 @@ export class Plain {
   constructor(canvas) { this.canvas = canvas; this.ctx = canvas.getContext('2d'); }
   load(f) { f.tex = f.img; }
   drop(f) { f.img?.close?.(); f.img = f.tex = null; }
-  begin(r, g, b, a = 1) { const c = this.ctx; c.globalAlpha = 1; c.imageSmoothingQuality = 'medium'; if (!a) return c.clearRect(0, 0, this.canvas.width, this.canvas.height); c.fillStyle = `rgb(${r}, ${g}, ${b})`; c.fillRect(0, 0, this.canvas.width, this.canvas.height); }
+  begin(r, g, b, a = 1) { const c = this.ctx; c.globalAlpha = 1; c.imageSmoothingQuality = 'medium'; if (a < 1) c.clearRect(0, 0, this.canvas.width, this.canvas.height); if (!a) return; c.globalAlpha = a; c.fillStyle = `rgb(${r}, ${g}, ${b})`; c.fillRect(0, 0, this.canvas.width, this.canvas.height); c.globalAlpha = 1; }
   quad(f, sx, sy, sw, sh, x, y, w, h, a) { const c = this.ctx; c.globalAlpha = a; c.drawImage(f.tex, sx, sy, sw, sh, x, y, w, h); }
   end() { this.ctx.globalAlpha = 1; }
 }

@@ -10,7 +10,7 @@ import { Index } from './index-view.js';
 import { ORDER, MAX, SHARED, itemsOf } from './layout.js';
 import { TONES } from './hang.js';
 import { DUSK, LOOKS, look, become, halt } from './dusk.js';
-import { OPEN_SKY, open as openSky, close as closeSky } from './open-sky.js';
+import { OPEN_SKY, open as openSky, close as closeSky, given, taken } from './open-sky.js';
 import { STAIRS, stairs } from './stairs.js';
 import { TREES } from './trees.js';
 import { enter as enterAbout, leave as leaveAbout } from './about.js';
@@ -188,7 +188,9 @@ function show(name, r) {
   if (view && view !== 'wall' && last != null) kept.set(last, { y: scrollY, focus: document.activeElement?.closest?.('[href], button') });
   const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; about.content = (name === 'opening' ? FRONT : usual).about; if (was === 'opening') document.title = usual.title; const back = !clicked && kept.get(key);
   if (was === 'about') leaveAbout();
-  clearTimeout(opening); closeSky(name !== 'index' && (name !== 'page' || r.slug === DUSK));      // it closes slowly over a white page, and at once before any other
+  clearTimeout(opening); if (was === 'wall') taken(wall.sky);
+  if (name === 'wall' || name === 'opening') { if (was && was !== 'wall' && was !== 'opening') wall.sky = given(); }      // the wall takes it over as it is
+  else if (name !== 'page' || r.slug !== OPEN_SKY) closeSky(name === 'about' || r.slug === DUSK);      // it closes slowly over a white page, and at once before any other
   for (const k in views) if (k !== 'wall') views[k].hidden = k !== name;
   $$('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const on = name === 'wall' || name === 'opening'; if (!on) { time.pause(); if (was === 'wall') leaveWall(); wall.wake(false); root.classList.remove('dark', 'quiet'); const dusk = name === 'page' && r.slug === DUSK; if (dusk || look()[3]) tint.content = dusk ? `rgb(${LOOKS.dusk.slice(0, 3)})` : '#ffffff'; become(dusk, first || name === 'about'); }
