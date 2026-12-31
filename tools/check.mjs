@@ -77,6 +77,18 @@ if (!problems.length) {
   for (const at of listed.keys()) bad(`${at} is in the list in index.html but not in js/data.js`);
   for (const [a, b] of Object.entries(SHARED.pairs)) { const x = itemsOf(SHARED.in)[a - 1], y = itemsOf(SHARED.at)[b - 1]; for (const k of ['title', 'lines', 'year', 'place', 'alt', 'src']) if (JSON.stringify(x[k]) !== JSON.stringify(y[k])) bad(`${x.title}: ${k} is not the same in its two places in js/data.js`); }
   for (const m of page.matchAll(/([\d,]+) pictures/g)) { const n = +m[1].replace(/,/g, ''); if (n > 500 && n !== total && n !== ten) bad(`index.html says "${m[0]}"; the site has ${total}`); }
+  // The words for Google at the top of index.html say the same as the series pages.
+  const { span } = await load('layout.js'), { words } = await load('words.js'), given = /window\.gdSeries = (\{.*?\n\});/s.exec(page)?.[1];
+  let google = {}; try { google = JSON.parse(given); } catch { bad('gdSeries in index.html can\'t be read. It has to stay in the form it has: double quotes, and no comma after the last line'); }
+  if (Object.keys(google).join() !== ORDER.join()) bad('gdSeries in index.html does not list the series of ORDER (js/layout.js), in that order');
+  for (const [slug, g] of Object.entries(google).filter(([s]) => ORDER.includes(s))) {
+    const { name: title } = nameOf(slug), all = words[slug + '-statement'], line = words[slug === 'ten-years' ? 'ten-years-law-of-averages' : slug + '-line'], text = [...(line ? [line] : []), ...(all ? all.split('\n\n') : [])], own = readFileSync(join(SITE, 'js/pages.js'), 'utf8');
+    if (g.name !== title) bad(`gdSeries in index.html calls ${title} "${g.name}"`);
+    if (!g.title || !g.about) bad(`gdSeries in index.html has no title or no description for ${title}`);
+    if (g.text.join('\n\n') !== text.join('\n\n') && (text.length || g.text.join() !== 'Statement coming soon.')) bad(`the text of ${title} in gdSeries (index.html) is not the one in js/words.js`);
+    for (const f of g.facts) if (/\d{4}/.test(f) ? !f.endsWith(span(slug)) : !own.includes(`'${f}'`)) bad(`gdSeries in index.html says "${f}" for ${title}; its page does not`);
+  }
+  if (new Set(Object.values(google).flatMap(g => [g.title, g.about])).size !== 2 * Object.keys(google).length) bad('two series in gdSeries (index.html) share a title or a description');
   // The liveBooks footer block looks for these pieces by their exact text: see docs/HOW-IT-RUNS.md.
   for (const piece of ['<meta name="robots"', '<p>Brooklyn, New York</p>', '<link rel="canonical" href="https://www.gregorydiamondphotography.com/"']) if (!page.includes(piece)) bad(`index.html no longer has ${piece} , which the liveBooks footer block looks for`);
   for (const m of page.matchAll(/\s(?:src|href|srcset)\s*=(?!")\s*\S{0,30}/g)) bad(`index.html: ${m[0].trim()} is not in double quotes, so the liveBooks footer block does not find it`);

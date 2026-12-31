@@ -17,6 +17,7 @@ import { enter as enterAbout, leave as leaveAbout } from './about.js';
 import { key as short } from './where.js';
 import { here, url, nameOfLink, realLinks, onMove, add, change, settle, canonical } from './address.js';
 
+window.gdBack?.();                            // index.html may have been showing the words of one series: see the top of that file
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), coarse = matchMedia('(pointer: coarse)');
 const num = n => n.toLocaleString('en-US'), phone = () => innerWidth < 760;
@@ -180,13 +181,13 @@ function atRest(s) {
 }
 
 // ---------- views ----------
-// What Google shows for the front page, in Greg's choice of words. liveBooks holds the same words for its Home page: change both together. Every other place keeps the description that index.html comes with.
+// What Google shows for the front page, in Greg's choice of words. liveBooks holds the same words for its Home page: change both together. The words for each series stand at the top of index.html, in gdSeries. Every other place keeps the description that index.html comes with.
 const FRONT = { title: 'Gregory Diamond, Photographer in Brooklyn', about: "Everything in life has an endgame. That's reality. But I'm not built for reality. Still lifes, portraits and ongoing series by Gregory Diamond." };
 const about = $('meta[name=description]'), usual = { title: document.title, about: about.content };
 let last = null, index = null, first = true, entry = null, opening = 0; const kept = new Map();
 function show(name, r) {
   if (view && view !== 'wall' && last != null) kept.set(last, { y: scrollY, focus: document.activeElement?.closest?.('[href], button') });
-  const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; about.content = (name === 'opening' ? FRONT : usual).about; if (was === 'opening') document.title = usual.title; const back = !clicked && kept.get(key);
+  const was = view, key = here(); view = name; left = 0; if (name !== 'wall') shown = ''; root.dataset.view = name; about.content = (name === 'opening' ? FRONT : name === 'page' && window.gdSeries[r.slug] || usual).about; if (was === 'opening') document.title = usual.title; const back = !clicked && kept.get(key);
   if (was === 'about') leaveAbout();
   clearTimeout(opening); if (was === 'wall') taken(wall.sky);
   if (name === 'wall' || name === 'opening') { if (was && was !== 'wall' && was !== 'opening') wall.sky = given(); }      // the wall takes it over as it is
@@ -195,7 +196,7 @@ function show(name, r) {
   $$('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const on = name === 'wall' || name === 'opening'; if (!on) { time.pause(); if (was === 'wall') leaveWall(); wall.wake(false); root.classList.remove('dark', 'quiet'); const dusk = name === 'page' && r.slug === DUSK; if (dusk || look()[3]) tint.content = dusk ? `rgb(${LOOKS.dusk.slice(0, 3)})` : '#ffffff'; become(dusk, first || name === 'about'); }
   else { halt(); if (was && was !== 'wall' && was !== 'opening') wall.bg = look()[3] ? look() : LOOKS.day; wall.wake(true); }
-  if (name === 'page') { renderPage(r.slug, views.page); realLinks(views.page); document.title = `${seriesName(r.slug)}, Gregory Diamond`; }
+  if (name === 'page') { renderPage(r.slug, views.page); realLinks(views.page); document.title = window.gdSeries[r.slug]?.title || `${seriesName(r.slug)}, Gregory Diamond`; }
   if (name === 'index') { index ||= new Index(views.index); index.start(); document.title = 'Index, Gregory Diamond'; }
   if (name === 'about') { document.title = 'About and contact, Gregory Diamond'; enterAbout(views.about, back ? back.y : 0); }
   if (!on) {

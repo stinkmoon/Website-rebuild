@@ -8,6 +8,47 @@
 <link rel="canonical" href="https://www.gregorydiamondphotography.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<script>
+// Words for Google, for each series page. Google can keep a page as it stands before the scripts in js/ have run, and then all series looked the same to it.
+// So the title, the description and the text of a series are put in place here, while the page is still being read. js/main.js uses "title" and "about" too.
+// "name", "facts" and "text" repeat what the series page shows: tools/check.mjs compares them.
+window.gdSeries = {
+  "ten-years": {"name": "10 Years", "title": "10 Years, photographs by Gregory Diamond", "about": "One picture a day, on the days I was there. iPhone. Not cropped. Not straightened. Since October 2016.", "facts": ["One picture a day, on the days I was there", "iPhone", "Not cropped. Not straightened."], "text": ["It proves my dedication to a project, even when the goal is unclear. It shows my trust in my own interpretation in the law of averages: how at some point, something interesting will happen if you do it long enough."]},
+  "steps-of-the-post-office": {"name": "Steps of the Post Office", "title": "Steps of the Post Office, photographs by Gregory Diamond", "about": "People on the steps of the post office, photographed on film in the summer of 2021.", "facts": ["Summer of 2021"], "text": ["Statement coming soon."]},
+  "nobody-shoots-film-this-way": {"name": "Nobody Shoots Film This Way", "title": "Nobody Shoots Film This Way, photographs by Gregory Diamond", "about": "Exploring a collision between analog and digital photographic formats. Eight photographs from 2020.", "facts": ["2020"], "text": ["Exploring a collision between analog and digital photographic formats."]},
+  "counter-portraits": {"name": "Counter Portraits", "title": "Counter Portraits, photographs by Gregory Diamond", "about": "I sold used cameras at a store in Manhattan. All day, people across the counter picked up a camera and pointed it at me. I pointed one back.", "facts": ["2017 to 2021"], "text": ["I sold used cameras at a store in Manhattan. All day, people across the counter picked up a camera and pointed it at me. I pointed one back.", "To look through a viewfinder, most people close one eye. The camera covers half the face. For a second I was looking at someone who couldn't quite look back.", "This series explores photography's powerful ability to connect people. I invite the viewer to interpret that ability however they see fit.", "The lights stay the same. The people change. Some of them may have a picture of me. I've never seen one."]},
+  "sunsets-in-venice": {"name": "It Was What It Was: Sunsets in Venice", "title": "It Was What It Was: Sunsets in Venice, photographs by Gregory Diamond", "about": "Eleven sunsets in Venice, California, photographed from June 2015 to February 2016.", "facts": ["2015 to 2016"], "text": ["Statement coming soon."]},
+  "check-ins": {"name": "Check Ins", "title": "Check Ins, photographs by Gregory Diamond", "about": "This is the side of one building in Playa Vista, California, in 242 pictures from June 2014 to November 2015. The edge of the roof cuts across every frame.", "facts": [], "text": ["This is the side of one building in Playa Vista, California, in 242 pictures from June 2014 to November 2015. The edge of the roof cuts across every frame. A window or a lamp slips in and out. The sky goes from white to blue to nearly black. Side by side, the pictures turn into a pattern that nobody walking past the building would ever see.", "I parked my car and photographed the building, showing the same dedication and consistency I applied to the job itself, until the day they fired me for dubious reasons.", "Anyone who has shown up for the same job day after day may have a wall like this one. It taught me a valuable lesson: Work won’t love you back."]},
+  "still-lifes": {"name": "Still lifes", "title": "Still lifes, photographs by Gregory Diamond", "about": "Conceptual still life photographs, from 2011 to 2023.", "facts": ["2011 to 2023"], "text": []},
+  "for-the-eye": {"name": "For the Eye", "title": "For the Eye, photographs by Gregory Diamond", "about": "In these photographs, I confront my phobia of blindness through the metaphor of braille.", "facts": ["2012 to 2013"], "text": ["Communities have gone to considerable lengths to integrate the blind into everyday society. Braille exists at every turn—from the elevator to the local ATM; the public restroom to each and every crosswalk. Ironically, those with a healthy set of eyes never even notice the presence of braille in public spaces, simply because its presence does not apply to them. However, it always gets my attention and triggers an immediate response in my consciousness.", "Whenever I see braille, it reminds me of the daunting fact that one day I might need it. One can lose their sight for a host of reasons. An individual usually has little control over if, when, and, most importantly, how they might contract a serious vision problem, and frankly, that frightens me.", "Circumstances beyond my control cause most of my anxieties; losing my sight happens to be a prevalent one. To manage such fears, I create an authority over them by using personal concerns and hardships as the conceptual foundation for my work. In these photographs, I confront my phobia of blindness through the metaphor of braille.", "My process negates the original purpose of braille: serving the blind so that they may more fully participate in everyday public activities. My work allows braille to perform solely as symbolism in visual spaces, so that it is able to take on different meanings. With this liberty, I am making connections between blindness, mental disorders and loss itself as a means of addressing my own fears of loss and confronting my own neuroses.", "The result is a new encounter between braille and the sighted; one in which braille becomes a focal point and receives attention from viewers. Furthermore, by stimulating processes specific to visual perception in the viewer, this body of work allows the sighted to celebrate their vision as a blessing. They say you don’t know what you have until you’ve lost it. My body of work allows the sighted to appreciate their vision without having to go through that loss."]},
+  "kobe": {"name": "Kobe", "title": "Kobe, photographs by Gregory Diamond", "about": "Kobe in leaves, and Kobe's leash, bandanas, toys and paw print. Photographs from 2005 and 2011, most of them presented in canine color vision.", "facts": ["2005 to 2011"], "text": []},
+  "removed-vantage-point": {"name": "Removed Vantage Point", "title": "Removed Vantage Point, photographs by Gregory Diamond", "about": "No horizon lines. Inspired by dreams. The pictures were made in Pennsylvania, New York and California between 2004 and 2011.", "facts": ["2004 to 2011"], "text": ["No horizon lines. Inspired by dreams.", "Each picture gives you one thing and very little around it: a light pole, a palm tree, a chimney, a tumbleweed, a loop of rope on dark water. Twice, it is a dinosaur.", "Without a horizon, it is hard to say how big a thing is, how far away it is, or where you are standing. Dreams can work that way too. Something turns up without its surroundings, and you accept it.", "The pictures were made in Pennsylvania, New York and California between 2004 and 2011."]},
+  "good-trees": {"name": "Good Trees", "title": "Good Trees, photographs by Gregory Diamond", "about": "My wife loves good trees. She keeps a collection in her head of all the good trees in NYC. We go out and visit them.", "facts": ["2003 to 2023"], "text": ["My wife loves good trees.\nShe keeps a collection in her head of all the good trees in NYC.\nWe go out and visit them.\nIt's one of the many things I love about her.", "Recently, while scanning old negatives, I realized that I love good trees too.\nI've been collecting them since high school.\nShe keeps hers in her mind. I keep mine on film.\nWe visit hers. I bring mine home.", "For years, these pictures had no purpose beyond proof of good seeing.\nI just hadn't met her yet.\nNow, over twenty years in, they hold far more of what I care about than I ever expected.", "We're still looking."]}
+};
+{
+  // The series whose own address this is, such as /photographs/kobe. On GitHub and on a local copy there are no such addresses, and nothing happens here.
+  const P = window.gdPaths, path = P && (location.pathname.slice(P.root.length).replace(/\/+$/, '') || '/');
+  const slug = P && location.hash.length < 2 && Object.keys(window.gdSeries).find(s => P.pages['page-' + s] === path), own = slug && window.gdSeries[slug];
+  const about = document.querySelector('meta[name=description]'), before = [document.title, about.content], undo = [];
+  if (own) { document.title = own.title; about.content = own.about; }
+  // Called once, at the foot of this page: the text of the series goes in, and what belongs to other pages waits outside.
+  window.gdFill = () => {
+    if (!own) return;
+    const $ = s => document.querySelector(s), make = (tag, name, ...inside) => { const n = document.createElement(tag); n.className = name; n.append(...inside); return n; };
+    const swap = (was, now) => { was.replaceWith(now); undo.push(() => now.replaceWith(was)); };
+    const page = $('.view-page'), title = make('h1', '', own.name), text = make('div', 'said said-lead said-long', ...own.text.map(t => make('p', '', t))); title.id = 'page-title';
+    page.append(make('header', 'page-head', title, make('div', 'page-side', make('div', 'page-facts', ...own.facts.map(t => make('p', '', t))))), ...(own.text.length ? [text] : [])); undo.push(() => page.replaceChildren());
+    for (const v of ['opening', 'wall', 'about']) swap($('.view-' + v), document.createComment(v));
+    const index = $('.view-index'), mine = index.cloneNode(true); let rows = 0;
+    mine.querySelectorAll('tbody tr').forEach(r => { (' ' + r.dataset.in).includes(' ' + slug + ':') ? rows++ : r.remove(); });
+    mine.querySelectorAll('.long').forEach(l => { if (l.dataset.series !== slug) l.remove(); }); if (!rows) mine.querySelector('.list').remove();
+    swap(index, mine);
+    const link = $('.top-r [data-nav=about]'), to = link.getAttribute('href'); link.setAttribute('href', P.root + P.pages.about); undo.push(() => link.setAttribute('href', to));
+  };
+  // js/main.js calls this first, and finds the page as it is written below.
+  window.gdBack = () => { undo.splice(0).reverse().forEach(f => f()); document.title = before[0]; about.content = before[1]; };
+}
+</script>
 <script src="js/first.js"></script>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/thumbs.css">
@@ -293,5 +334,6 @@
 </section>
 
 </main>
+<script>window.gdFill();</script>
 </body>
 </html>
