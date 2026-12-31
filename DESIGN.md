@@ -28,7 +28,7 @@ The values live in `:root` at the top of `site/css/site.css`. Use the names, not
 - Three light greys are written out in the CSS, for quiet lines and for titles that step back: `#c3c6cc`, `#a9adb4`, `#a4a7ad`.
 - **Behind a dark picture** `--ink`, `--soft` and `--count` turn light (`html.dark` in the CSS).
 - **The Venice sunsets** have a dark moving sky whose colors were measured in Greg's sunsets (`SKIES` in `site/js/dusk.js`). `WORDS` in the same file turns the words light and `--line` dark; `--sky` is `#9dbbf7` there.
-- **Removed Vantage Point** has a light moving sky behind its series page. Its colors were measured in the pictures of each row and then lightened (`AIR` in `site/js/open-sky.js`). Behind the seven pictures that stand on white the page stays pure white, always. `--soft` is as dark as `--count` there, so that small words can be read on the blue. On the wall the gallery stays white.
+- **Removed Vantage Point** has a light moving sky behind its series page and behind the gallery opened on the wall. Its colors were measured in the pictures of each row and then lightened (`AIR` in `site/js/open-sky.js`). Behind the seven pictures that stand on white the page stays pure white, always. `--soft` is as dark as `--count` there, so that small words can be read on the blue. On the wall each picture gives the air round it its own sky, and the seven keep it away from them. The pictures hang there with the same spacing as in the other galleries: Greg chose that over more space.
 - **Behind one opened picture** (`TONES` in `site/js/hang.js`): chosen by hand for each picture of the six smaller series, `#121212` for Counter Portraits, white for 10 Years, Check Ins and Good Trees.
 - **The film** in the title of Nobody Shoots Film This Way has its own colors, a dark glossy face and a pale back, written out where it is drawn (`site/js/film.js`). Its letters keep the color of the title.
 
@@ -75,7 +75,7 @@ Motion shows where something went, or what the words are about; it is never deco
 - On the smaller series pages each picture fades in once, as it is first scrolled to. No other page does that.
 - Small arrivals that belong to the design: the opening picture and its words fade in, the titles in the Series list rise 14px into place, a page fades in.
 - **Every text effect works in Helvetica Neue, Arial and Roboto.** This is Greg's rule for the whole site. To keep it, an effect measures the letters as the visitor's device draws them, and never counts on the widths, the heights or the line breaks of one font, because some phones let people choose yet another. Before you show Greg, try it in all three, at both sizes. In a test you can switch the font with an `@font-face` named "Helvetica Neue" that loads Roboto, or Arimo, which has Arial's widths; both are free. Helvetica Neue itself is only on Macs and iPhones.
-- With Reduce Motion on, everything arrives at once, About is plain text without light, and the sky of Removed Vantage Point stands still. Without WebGL that page is white.
+- With Reduce Motion on, everything arrives at once, About is plain text without light, and the sky of Removed Vantage Point stands still. Without WebGL its page and its wall are white.
 
 ## Always keep
 

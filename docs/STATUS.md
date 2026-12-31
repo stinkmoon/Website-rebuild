@@ -68,6 +68,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-31 02:00 | Removed Vantage Point: the sky drifts behind the gallery on the wall too, with white round the seven pictures that stand on white | `47a3f5b` |
 | 2026-12-30 22:06 | Removed Vantage Point: on an iPhone the sky goes on behind Safari's address bar, where it left a white strip | `d1f5237` |
 | 2026-12-30 15:48 | Removed Vantage Point: a sky drifts behind its page, in the blues of its pictures, and closes to white behind the seven that stand on white. The statement is longer, and words by David Lynch stand under the pictures | `65ee00a` |
 | 2026-12-30 15:41 | Check Ins: a longer artist statement, three paragraphs, in the size of the other whole statements. It replaces the short text | `01b7bc6` |
