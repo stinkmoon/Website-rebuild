@@ -17,7 +17,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 ## Under way, not live
 
 - **The site for networks that block GitHub.** Visitors there still get the old liveBooks pages. A second copy runs on Cloudflare Pages and waits for an address on Greg's domain, which liveBooks' support was asked to add on December 28, 2026. Please don't start another fix. [HOW-IT-RUNS.md](HOW-IT-RUNS.md) explains the copy.
-- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except seven: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed; `claude/project-thread-4rj6hd`, the front page words for Google, which are live; `claude/project-thread-o23w3x`, the longer Check Ins statement, which is live; `claude/removed-vantage-point-sky`, `claude/sky-behind-iphone-toolbar` and `claude/sky-under-iphone-clock`, the sky of Removed Vantage Point, which is live; and `claude/venice-sky-iphone-edges`, the dark edges of the Venice sunsets, which are live.
+- **The branches on GitHub** that start with `claude/` are left over, because Claude couldn't delete them. They were compared with `main` on December 28, 2026, 9 PM: all their work is live. A branch pushed after that may be new work, except eight: `claude/project-thread-bstemw`, the test of the 10 Years job, in which nothing is needed; `claude/project-thread-4rj6hd`, the front page words for Google, which are live; `claude/project-thread-o23w3x`, the longer Check Ins statement, which is live; `claude/removed-vantage-point-sky`, `claude/sky-behind-iphone-toolbar` and `claude/sky-under-iphone-clock`, the sky of Removed Vantage Point, which is live; `claude/venice-sky-iphone-edges`, the dark edges of the Venice sunsets, which are live; and `claude/project-thread-74p08x`, the words for Google on the series pages, which are live.
 
 ## The series, in the site's order
 
@@ -69,6 +69,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-31 16:26 | Each of the eleven series pages has its own title, description and text for Google, there before the scripts run. Visitors see only the new title of the browser tab | `4785607` |
 | 2026-12-31 02:46 | Venice sunsets: on an iPhone the dark goes on behind the clock and Safari's toolbar, on the gallery, a single sunset and the series page, where Greg's iPhone showed white strips. To undo only this, reverse this commit, as [HOW-IT-RUNS.md](HOW-IT-RUNS.md) says | `dbeeaeb` |
 | 2026-12-31 02:26 | Removed Vantage Point: on phones and tablets the sky on the wall comes out of the white behind the clock, where Greg's iPhone showed a white strip. To undo only this, reverse this commit, as [HOW-IT-RUNS.md](HOW-IT-RUNS.md) says | `20c0671` |
 | 2026-12-31 02:00 | Removed Vantage Point: the sky drifts behind the gallery on the wall too, with white round the seven pictures that stand on white | `47a3f5b` |
