@@ -140,9 +140,24 @@ function measure() {
   room.querySelectorAll('i').forEach(n => n.remove());
   for (const [a, b, m] of zones) { const v = document.createElement('i'); v.style.cssText = `top:${a}px;height:${b - a}px;--m:${m}px`; room.append(v); }
   from = story ? story.getBoundingClientRect().top - top0 : 1e9; gl.uniform1f(loc.words, from);
-  gl.uniform1fv(loc.at, at); gl.uniform2fv(loc.white, [0, 1, 2, 3].flatMap(i => zones[i]?.slice(0, 2) || [0, 0]));
+  under(at); gl.uniform1fv(loc.at, at); gl.uniform2fv(loc.white, [0, 1, 2, 3].flatMap(i => zones[i]?.slice(0, 2) || [0, 0]));
   last = -1; paint();
 }
+// Safari on iPhone shows the page behind its toolbar too, but 100lvh, as tall as the sky is drawn, ends above that toolbar. So the page itself carries
+// the plain colour of the sky for every height, under the drawing: the same sums as in the shader, with the cloud at its middle. Past the end of the page
+// Safari shows the colour of the page as a whole.
+const css = c => `rgb(${c.map(v => Math.round(255 * v)).join(' ')})`, blend = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t), step = (a, b, v) => smooth(clamp((v - a) / (b - a), 0, 1));
+const PLAIN = SKIES.map(a => blend(rgb(a[1]), rgb(a[0]), .61)), ROUNDS = PLAIN[0].map((_, k) => PLAIN.reduce((t, c) => t + c[k], 0) / N);
+function under(at) {
+  const view = innerHeight, high = room.clientHeight, reach = view * .62, stops = [];
+  for (let y = 0; ; y = Math.min(high, y + view / 7)) {
+    let d = 1e5, c = PLAIN[0]; for (const [a, b] of zones) d = Math.min(d, Math.max(a - y, y - b)); for (let i = 1; i < N; i++) c = blend(c, PLAIN[i], step(at[i - 1], at[i], y));
+    c = blend(c, ROUNDS, step(from - .15 * view, from + .35 * view, y)); stops.push(css(blend([1, 1, 1], c, step(0, .9, 1.75 * clamp(d / reach, 0, 1) - .5) * step(0, 60 + .18 * view, y - 88))) + ` ${Math.round(y)}px`); if (y >= high) break;
+  }
+  room.style.background = `linear-gradient(${stops})`; ends();
+}
+function ends() { const low = !!goal && from < 1e9 && scrollY + innerHeight > from ? css(ROUNDS) : ''; if (root.style.backgroundColor !== low.replaceAll(' ', ', ')) root.style.backgroundColor = low; }
+
 function paint() {
   if (!gl || !page) return; const still = calm.matches; room.classList.toggle('still', still);
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -187,14 +202,14 @@ export function open(el) {
   if (!room) {
     room = document.createElement('div'); room.className = 'sky-room'; room.setAttribute('aria-hidden', 'true'); canvas = document.createElement('canvas'); room.append(canvas); document.body.prepend(room);
     try { setup(); } catch { gl = null; }
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; root.classList.remove('open-sky'); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; root.classList.remove('open-sky'); root.style.backgroundColor = ''; });
     canvas.addEventListener('webglcontextrestored', () => { setup(); if (gl && page) { root.classList.add('open-sky'); W = H = 0; start(); } });
-    calm.addEventListener('change', () => page && start()); addEventListener('scroll', () => root.classList.toggle('sunk', scrollY > 6), { passive: true });
+    calm.addEventListener('change', () => page && start()); addEventListener('scroll', () => { root.classList.toggle('sunk', scrollY > 6); ends(); }, { passive: true });
   }
   if (!gl) return; page = el; goal = 1; root.classList.add('open-sky'); root.classList.toggle('sunk', scrollY > 6);
   watch?.disconnect(); watch = new ResizeObserver(measure); watch.observe(el); story = el.querySelector('.lynch'); spans = [...el.querySelectorAll('.lynch [aria-hidden] span')]; tint(); start();
 }
 export function close(cut) {
-  if (!page) return; goal = 0; left = scrollY; watch?.disconnect(); watch = null; story = null; room.querySelectorAll('i').forEach(n => n.remove());
+  if (!page) return; goal = 0; left = scrollY; watch?.disconnect(); watch = null; story = null; from = 1e9; room.style.background = ''; ends(); room.querySelectorAll('i').forEach(n => n.remove());
   if (cut || calm.matches) end();
 }

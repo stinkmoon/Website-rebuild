@@ -344,6 +344,8 @@ html.dusk[data-view=page] .top::before, html.dusk .arrival :is(.page-head, h1)::
 /* It lies behind the dusk room, so that the one can come up while the other goes. */
 .sky-room { position: absolute; inset: 0; z-index: -2; overflow: clip; pointer-events: none; display: none; } html.open-sky .sky-room { display: block; } html.open-sky body { background: none; }
 .sky-room canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; } .sky-room.still canvas { position: absolute; height: 100%; }
+/* On an iPhone the drawing ends above Safari's toolbar. It melts into the plain colour that the page carries under it (under() in open-sky.js), so no edge shows there. */
+@supports (-webkit-touch-callout: none) { .sky-room:not(.still) canvas { -webkit-mask: linear-gradient(#000 calc(100% - 120px), transparent); mask: linear-gradient(#000 calc(100% - 120px), transparent); } }
 /* White behind the pictures that stand on white. These blocks scroll with the pictures. */
 .sky-room i { position: absolute; left: 0; right: 0; background: linear-gradient(transparent, #fff var(--m), #fff calc(100% - var(--m)), transparent); }
 /* Small words one step darker, a grey the site already has, so that they read as well on the sky as they did on white. */
