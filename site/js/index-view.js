@@ -87,7 +87,15 @@ export class Index {
     const p = el('p', 'ix-tries', 'Try: '); for (const t of ['Cactus', 'June 14', 'Dog in the leaves']) { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => this.ask(t)); p.append(b, ' '); } $('.finder').append(p);
     this.word.addEventListener('input', () => { clearTimeout(this.late); this.late = setTimeout(() => { this.keep(); this.draw(); }, 120); });
     addEventListener('popstate', () => this.recall());
+    addEventListener('scroll', () => { this.next ||= requestAnimationFrame(() => { this.next = 0; this.run(); }); }, { passive: true });
     addEventListener('resize', () => { clearTimeout(this.slow); this.slow = setTimeout(() => { if (root.clientWidth && this.width !== root.clientWidth) this.draw(); }, 200); });
+  }
+  // The letter of the highest row of titles below the bar at the top. The last rows can't get that far up when the page ends below them, so on
+  // the way down the line that counts moves down too, just enough that the last letter has its turn at the foot of the page.
+  run() {
+    const { big, rows } = this.letter || {}; if (!big?.offsetParent) return; const line = 120, left = document.documentElement.scrollHeight - innerHeight - scrollY, done = Math.max(0, line - rows[0].getBoundingClientRect().top);
+    const last = rows.at(-1).getBoundingClientRect().top - left, y = line + Math.max(0, last + 1 - line) * (done ? done / (done + Math.max(0, left)) : 0), now = rows.findLast(r => r.getBoundingClientRect().top <= y) || rows[0];
+    if (big.textContent !== now.dataset.letter) big.textContent = now.dataset.letter;
   }
   // Each time the Index comes up. The width is known only then.
   start() { if (history.state?.ixq == null) this.keep(); this.recall(); if (this.width !== this.root.clientWidth) this.draw(); }
@@ -163,13 +171,12 @@ export class Index {
     const by = new Map(), letters = new Map(), h = phone() ? 40 : 46, first = t => (/[a-z0-9]/i.exec(t.normalize('NFD'))?.[0] || '').toUpperCase().replace(/\d/, '0');
     for (const p of every) { const it = itemOf(...p); if (!it || p[0] === TREES || /^\d\d\//.test(it.title)) continue; const t = it.title || ''; if (!by.has(t)) by.set(t, []); by.get(t).push(p); }
     for (const [t, l] of [...by].sort(([a], [b]) => !a - !b || first(a).localeCompare(first(b)) || a.localeCompare(b, 'en', { numeric: true }))) { const k = first(t); if (!letters.has(k)) letters.set(k, []); letters.get(k).push([t, l]); }
-    const big = el('span', 'ix-letter', [...letters.keys()][0]); big.setAttribute('aria-hidden', 'true'); this.runs?.disconnect();
-    // The letter of the highest row that can be seen below the bar at the top.
-    const seen = new Set(); this.runs = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target.dataset.letter)); if (seen.size) big.textContent = [...letters.keys()].find(k => seen.has(k)); }, { rootMargin: '-120px 0px 0px 0px' });
+    const big = el('span', 'ix-letter', [...letters.keys()][0]); big.setAttribute('aria-hidden', 'true');
     const rows = [...letters].map(([k, own]) => { const row = block('ix-az', ...own.map(([t, l]) => {
       const years = [...new Set(l.map(p => dated(...p).slice(0, 4)))].sort().join(', '), words = el('span', 'ix-c'); words.append(el('span', 'ix-t' + (t ? '' : ' soft'), t || 'No title'), ' ', el('span', 'ix-y', years)); const d = el('div', 'ix-title');
       if (l.length === 1) { const a = link(...l[0], Math.floor(Math.min(phone() ? 52 : 68, h * shape(...l[0]))), words); a.removeAttribute('aria-label'); d.append(a); } else d.append(words, strip(l, 1e5, h, t ? `Pictures called ${t}` : 'Pictures with no title')); return d;
-    })); row.dataset.letter = k; this.runs.observe(row); return row; });
+    })); row.dataset.letter = k; return row; });
+    this.letter = { big, rows: rows.filter(r => r.dataset.letter) };
     return [big, ...rows];
   }
 }
