@@ -71,6 +71,7 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
+| 2026-12-31 21:56 | Index: Check Ins stands under Places as Playa Vista, CA and the sunsets as Venice, CA, and Find knows both | `c0030f7` |
 | 2026-12-31 21:54 | Index: the four pictures of Removed Vantage Point with a blank title stand under Untitled, with the five that had that title | `6e93223` |
 | 2026-12-31 21:49 | Index: 10 Years, Steps of the Post Office and Counter Portraits stand under Places as Midtown Manhattan, NY, and Find knows it | `5278498` |
 | 2026-12-31 21:38 | Index: the large letter beside the titles reaches the last one at the foot of the page. Greg saw it stop at P on a tall window | `a595cd1` |
