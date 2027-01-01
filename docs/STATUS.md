@@ -71,7 +71,8 @@ Newest first. Undo is in [HOW-IT-RUNS.md](HOW-IT-RUNS.md).
 
 | Date | Change | Commit here |
 |---|---|---|
-| 2026-12-31 21:51 | Index: 10 Years, Steps of the Post Office and Counter Portraits stand under Places as Midtown Manhattan, NY, and Find knows it | `5278498` |
+| 2026-12-31 21:54 | Index: the four pictures of Removed Vantage Point with a blank title stand under Untitled, with the five that had that title | `6e93223` |
+| 2026-12-31 21:49 | Index: 10 Years, Steps of the Post Office and Counter Portraits stand under Places as Midtown Manhattan, NY, and Find knows it | `5278498` |
 | 2026-12-31 21:38 | Index: the large letter beside the titles reaches the last one at the foot of the page. Greg saw it stop at P on a tall window | `a595cd1` |
 | 2026-12-31 21:31 | Index: like the index of a book. Days, Years, Places, Titles and Numbers across all series, their names hold still while the pictures go by, and a large letter runs beside the titles. Find is larger and takes any number of words, in every series. 24 places got their state | `ae1662b` |
 | 2026-12-31 16:26 | Each of the eleven series pages has its own title, description and text for Google, there before the scripts run. Visitors see only the new title of the browser tab | `4785607` |
