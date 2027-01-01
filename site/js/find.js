@@ -85,11 +85,11 @@ function pictures() {
     const day = daily[slug], own = slug === TREES ? treeItems : singles.find(s => s.slug === slug)?.items, name = cut(seriesName(slug)), span = years(slug), g = said[slug] || {}, grey = GREY[slug];
     const series = new Set(cut([g.about, ...(g.facts || []), ...(g.text || [])].join(' ').replace('Statement coming soon.', ''))); name.forEach(w => vocabulary.add(w));
     for (let i = 0, n = seriesCount(slug); i < n; i++) {
-      const it = own?.[i], date = day ? day.dates[i] : it ? dateOf(it) : '', title = it && !/^\d\d\//.test(it.title) ? cut(it.title || '') : [], place = cut(it?.place || PLACES[slug] || '');
+      const it = own?.[i], date = day ? day.dates[i] : it ? dateOf(it) : '', title = it && slug !== TREES && !/^\d\d\//.test(it.title) ? cut(it.title || 'Untitled') : [], place = cut(it?.place || PLACES[slug] || '');
       const strong = [...name, ...title, ...title.slice(1).map((w, k) => title[k] + w), ...place, ...place.flatMap(p => cut(STATES[p] || ''))], seen = it ? cut([it.alt, ...(it.lines || [])].join(' ')) : slug === FACES ? ['person', 'camera'] : [];
       if (it || !i) [...strong, ...seen].forEach(w => vocabulary.add(w));
       if (!i) series.forEach(w => { if (w.length > 5) vocabulary.add(w); });
-      all.push({ slug, i, day: !!day, strong, seen, series, place, date, blank: !!it && slug !== TREES && !it.title, y: date ? +date.slice(0, 4) : it?.year ? +it.year : span[0] === span[1] ? span[0] : 0, span, m: +date.slice(5, 7), d: +date.slice(8), w: date ? new Date(date + 'T12:00').getDay() : -1, grey: grey === 1 || !!grey?.includes(i + 1) });
+      all.push({ slug, i, day: !!day, strong, seen, series, place, date, y: date ? +date.slice(0, 4) : it?.year ? +it.year : span[0] === span[1] ? span[0] : 0, span, m: +date.slice(5, 7), d: +date.slice(8), w: date ? new Date(date + 'T12:00').getDay() : -1, grey: grey === 1 || !!grey?.includes(i + 1) });
     }
   }
   return all;
@@ -118,7 +118,7 @@ function read(q) {
   const add = (show, test, word, kind) => { const t = kind && terms.find(t => t.kind === kind); if (terms.some(t => t.show.split(', ').includes(show))) return true; if (t) { const was = t.test; t.show += ', ' + show; t.test = p => Math.max(was(p) % 3, test(p) % 3) || was(p) || test(p); } else terms.push({ show, test, word, kind }); return true; }, take = (re, f) => { s = s.replace(re, (...m) => f(...m) ? ' ' : m[0]); };
   const year = y => +y < 100 ? 2000 + +y : +y, aDay = (m, d) => m > 0 && m < 13 && d > 0 && d < 32 && add(`${monthName(m)} ${d}`, on(m, d), '', 'date'), aYear = y => add(String(year(y)), inYears(year(y), year(y)), '', 'year');
   take(/\b(?:black (?:(?:and|&|n) )?white|b ?[&/] ?w|bw|monochrome|gr[ae]yscale)\b/g, () => add('black and white', p => p.grey ? 2 : 0));
-  take(/\b(?:no|without|blank) (?:a )?titles?\b/g, () => add('no title', p => p.blank ? 2 : 0));
+  take(/\b(?:no|without|blank) (?:a )?titles?\b/g, () => add('untitled', p => p.strong.includes('untitled') ? 2 : 0));
   take(/\b(\d{4})-(\d\d?)-(\d\d?)\b/g, (_, y, m, d) => aDay(+m, +d) && aYear(y));
   take(/\b(\d\d?)[/.-](\d\d?)[/.-](\d{4}|\d\d)\b/g, (_, m, d, y) => aDay(+m, +d) && aYear(y));
   take(/\b(\d\d?)\/(\d\d?)\b/g, (_, m, d) => aDay(+m, +d));

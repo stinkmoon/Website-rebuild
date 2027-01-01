@@ -46,7 +46,7 @@ Before that the site ran from [stinkmoon/ten-years-zoom](https://github.com/stin
 - A look at the sky behind the gallery of Removed Vantage Point on the wall, on a real iPhone, and at that gallery and its page in Safari on a Mac and on an Android phone. Both were tested in Chrome on a Mac, on the real address too. On Greg's iPhone the white strip at the bottom of the page is confirmed gone (December 31, 2026). The one at the top of the gallery on the wall was fixed the same night, and still needs a look there.
 - Greg's word on whether the white strips round the Venice sunsets are gone on a real iPhone: the gallery, a single sunset, the series page to its end, and white again after leaving. It was tested only in Chrome, with the iPhone's rules switched on by hand and the still sky.
 - A look at the new Index in Safari, on a real iPhone and on an Android phone: Find, the month and day menus, and the names that hold still. It was tested in Chrome on a Mac only, at computer, tablet and phone size.
-- Whether four pictures of Removed Vantage Point (15, 22, 23 and 24) should have titles. The Index says "No title" there.
+- Whether four pictures of Removed Vantage Point (15, 22, 23 and 24) should have titles. The Index lists them as Untitled, by Greg's choice; their own pages show no title.
 - Exact years for Good Trees.
 - Greg's word on the dates of six For the Eye pictures: Bubble Wrap Braille, Candy Button Braille, Nail Braille, Adderall Superman, Dorsal Simultanagnosia and Full Circle. Change none of them without it.
 - Whether to take down the old public test pages in ten-years-zoom.

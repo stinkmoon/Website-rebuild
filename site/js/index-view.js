@@ -12,6 +12,9 @@ import { asked, find, dateOf } from './find.js';
 import { at } from './where.js';
 import { url } from './address.js';
 
+// A picture whose title is blank in data.js stands with the ones that Greg called Untitled. Its own page shows no title.
+const UNTITLED = 'Untitled';
+
 const FACES = 'counter-portraits', NUMBERED = [STAIRS, FACES, TREES];
 const num = n => n.toLocaleString('en-US'), phone = () => innerWidth < 760;
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -59,7 +62,7 @@ function plain(slug, hits, room) {
 }
 function titled(slug, hits, room, h = phone() ? 92 : 150) {
   return block('ix-titled', ...hits.map(i => {
-    const it = itemOf(slug, i), most = Math.min(room, h * 2.1), w = Math.min(most, h * shape(slug, i)), c = el('span', 'ix-c'), t = el('span', 'ix-t', it.title || 'No title'); if (!it.title) t.classList.add('soft'); c.append(t); if (it.year && !it.title.endsWith(it.year)) c.append(el('span', 'ix-y', it.year));
+    const it = itemOf(slug, i), most = Math.min(room, h * 2.1), w = Math.min(most, h * shape(slug, i)), c = el('span', 'ix-c'), t = el('span', 'ix-t', it.title || UNTITLED); c.append(t); if (it.year && !it.title.endsWith(it.year)) c.append(el('span', 'ix-y', it.year));
     const a = link(slug, i, Math.floor(w), c); a.style.width = Math.max(Math.floor(w), phone() ? 84 : 112) + 'px'; return a;
   }));
 }
@@ -168,15 +171,15 @@ export class Index {
   // Every title, A to Z, a new row for each letter. Titles that are dates stand under Days and Years. Pictures that share a title share
   // an entry. One large letter stands by the name of the part and says where you are, like the letter at the top of a dictionary's page.
   titles(every) {
-    const by = new Map(), letters = new Map(), h = phone() ? 40 : 46, first = t => (/[a-z0-9]/i.exec(t.normalize('NFD'))?.[0] || '').toUpperCase().replace(/\d/, '0');
-    for (const p of every) { const it = itemOf(...p); if (!it || p[0] === TREES || /^\d\d\//.test(it.title)) continue; const t = it.title || ''; if (!by.has(t)) by.set(t, []); by.get(t).push(p); }
-    for (const [t, l] of [...by].sort(([a], [b]) => !a - !b || first(a).localeCompare(first(b)) || a.localeCompare(b, 'en', { numeric: true }))) { const k = first(t); if (!letters.has(k)) letters.set(k, []); letters.get(k).push([t, l]); }
+    const by = new Map(), letters = new Map(), h = phone() ? 40 : 46, first = t => /[a-z0-9]/i.exec(t.normalize('NFD'))[0].toUpperCase().replace(/\d/, '0');
+    for (const p of every) { const it = itemOf(...p); if (!it || p[0] === TREES || /^\d\d\//.test(it.title)) continue; const t = it.title || UNTITLED; if (!by.has(t)) by.set(t, []); by.get(t).push(p); }
+    for (const [t, l] of [...by].sort(([a], [b]) => first(a).localeCompare(first(b)) || a.localeCompare(b, 'en', { numeric: true }))) { const k = first(t); if (!letters.has(k)) letters.set(k, []); letters.get(k).push([t, l]); }
     const big = el('span', 'ix-letter', [...letters.keys()][0]); big.setAttribute('aria-hidden', 'true');
     const rows = [...letters].map(([k, own]) => { const row = block('ix-az', ...own.map(([t, l]) => {
-      const years = [...new Set(l.map(p => dated(...p).slice(0, 4)))].sort().join(', '), words = el('span', 'ix-c'); words.append(el('span', 'ix-t' + (t ? '' : ' soft'), t || 'No title'), ' ', el('span', 'ix-y', years)); const d = el('div', 'ix-title');
-      if (l.length === 1) { const a = link(...l[0], Math.floor(Math.min(phone() ? 52 : 68, h * shape(...l[0]))), words); a.removeAttribute('aria-label'); d.append(a); } else d.append(words, strip(l, 1e5, h, t ? `Pictures called ${t}` : 'Pictures with no title')); return d;
+      const years = [...new Set(l.map(p => dated(...p).slice(0, 4)))].sort().join(', '), words = el('span', 'ix-c'); words.append(el('span', 'ix-t', t), ' ', el('span', 'ix-y', years)); const d = el('div', 'ix-title');
+      if (l.length === 1) { const a = link(...l[0], Math.floor(Math.min(phone() ? 52 : 68, h * shape(...l[0]))), words); a.removeAttribute('aria-label'); d.append(a); } else d.append(words, strip(l, 1e5, h, t === UNTITLED ? 'Pictures without a title' : `Pictures called ${t}`)); return d;
     })); row.dataset.letter = k; return row; });
-    this.letter = { big, rows: rows.filter(r => r.dataset.letter) };
+    this.letter = { big, rows };
     return [big, ...rows];
   }
 }
