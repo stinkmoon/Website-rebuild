@@ -26,7 +26,7 @@ Files are in `site/`.
 
 ### A title, caption or date
 
-- `js/data.js`: `title`, `lines` (the caption), `year` and `place`. The year usually stands in the caption too. The eight For the Eye pictures stand in this file twice.
+- `js/data.js`: `title`, `lines` (the caption), `year` and `place`. Where a whole series was taken in one place, that stands in `PLACES` in `js/layout.js`, for the Index only. The year usually stands in the caption too. The eight For the Eye pictures stand in this file twice.
 - `index.html`: the picture's row in the plain list, for visitors without scripts. The Index itself reads `js/data.js`. The row has the title, the place, and the year twice (`data-year` and the `y` cell).
 - The opening names Blueberreyes and its year once more, in `index.html`.
 - Some For the Eye titles come up in Greg's sentences in `js/notes.js`. Don't reword those; ask Greg.

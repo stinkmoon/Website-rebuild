@@ -8,7 +8,7 @@
 // A word that fits nothing is tried again by its stem ("leaning"), then as a typing mistake ("cactsu"). What was changed or left out is told.
 import { daily, singles, portraits } from './data.js';
 import { ORDER, seriesName, seriesCount } from './pages.js';
-import { years } from './layout.js';
+import { years, PLACES } from './layout.js';
 import { monthName } from './days.js';
 import { STAIRS } from './stairs.js';
 import { TREES, treeItems } from './trees.js';
@@ -85,9 +85,9 @@ function pictures() {
     const day = daily[slug], own = slug === TREES ? treeItems : singles.find(s => s.slug === slug)?.items, name = cut(seriesName(slug)), span = years(slug), g = said[slug] || {}, grey = GREY[slug];
     const series = new Set(cut([g.about, ...(g.facts || []), ...(g.text || [])].join(' ').replace('Statement coming soon.', ''))); name.forEach(w => vocabulary.add(w));
     for (let i = 0, n = seriesCount(slug); i < n; i++) {
-      const it = own?.[i], date = day ? day.dates[i] : it ? dateOf(it) : '', title = it && !/^\d\d\//.test(it.title) ? cut(it.title || '') : [], place = it ? cut(it.place || '') : [];
-      const strong = it ? [...name, ...title, ...title.slice(1).map((w, k) => title[k] + w), ...place, ...place.flatMap(p => cut(STATES[p] || ''))] : name, seen = it ? cut([it.alt, ...(it.lines || [])].join(' ')) : slug === FACES ? ['person', 'camera'] : [];
-      if (it) [...strong, ...seen].forEach(w => vocabulary.add(w));
+      const it = own?.[i], date = day ? day.dates[i] : it ? dateOf(it) : '', title = it && !/^\d\d\//.test(it.title) ? cut(it.title || '') : [], place = cut(it?.place || PLACES[slug] || '');
+      const strong = [...name, ...title, ...title.slice(1).map((w, k) => title[k] + w), ...place, ...place.flatMap(p => cut(STATES[p] || ''))], seen = it ? cut([it.alt, ...(it.lines || [])].join(' ')) : slug === FACES ? ['person', 'camera'] : [];
+      if (it || !i) [...strong, ...seen].forEach(w => vocabulary.add(w));
       if (!i) series.forEach(w => { if (w.length > 5) vocabulary.add(w); });
       all.push({ slug, i, day: !!day, strong, seen, series, place, date, blank: !!it && slug !== TREES && !it.title, y: date ? +date.slice(0, 4) : it?.year ? +it.year : span[0] === span[1] ? span[0] : 0, span, m: +date.slice(5, 7), d: +date.slice(8), w: date ? new Date(date + 'T12:00').getDay() : -1, grey: grey === 1 || !!grey?.includes(i + 1) });
     }

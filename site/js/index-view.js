@@ -5,7 +5,7 @@ import { daily } from './data.js';
 import { sourcesFor, itemOf } from './tiles.js';
 import { isDaily, monthName, dayAddress, spoken, starred, MANY } from './days.js';
 import { ORDER, seriesName, seriesCount, span } from './pages.js';
-import { SHARED, years } from './layout.js';
+import { SHARED, PLACES, years } from './layout.js';
 import { STAIRS } from './stairs.js';
 import { TREES } from './trees.js';
 import { asked, find, dateOf } from './find.js';
@@ -162,7 +162,7 @@ export class Index {
   // An entry: a word that shows all its pictures, and beside it as many of them as fit.
   entry(name, own, ask = name) { const d = el('div', 'ix-entry'), b = el('button', '', name); b.type = 'button'; b.append(el('span', 'ix-count', '\u00a0' + num(own.length)), el('span', 'sr', own.length === 1 ? ' picture' : ' pictures')); b.addEventListener('click', () => this.ask(ask)); const h3 = el('h3'); h3.append(b); d.append(h3, strip(own, phone() ? this.room : this.side - (innerWidth <= 1080 ? 220 : 300), phone() ? 52 : 48, `Pictures from ${name}`)); return d; }
   places(every) {
-    const by = new Map(); for (const p of every) { const t = itemOf(...p)?.place; if (!t) continue; if (!by.has(t)) by.set(t, []); by.get(t).push(p); }
+    const by = new Map(); for (const p of every) { const t = itemOf(...p)?.place || PLACES[p[0]]; if (!t) continue; if (!by.has(t)) by.set(t, []); by.get(t).push(p); }
     return [...by].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([t, l]) => this.entry(t, l));
   }
   // Every title, A to Z, a new row for each letter. Titles that are dates stand under Days and Years. Pictures that share a title share
