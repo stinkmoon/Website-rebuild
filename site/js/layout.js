@@ -22,7 +22,7 @@ export const SHAPE = 1.3;                     // every field is this much wider 
 export const FRAMED = 'kobe';
 // The eight pictures of For the Eye also belong to Still lifes. Number there: number in For the Eye. From outside they hang only in For the Eye.
 // Where all the pictures of a series were taken, as Greg said on December 31, 2026. Other pictures have a place of their own in data.js, or none. Only the Index uses this.
-export const PLACES = { 'ten-years': 'Midtown Manhattan, NY', [STAIRS]: 'Midtown Manhattan, NY', 'counter-portraits': 'Midtown Manhattan, NY' };
+export const PLACES = { 'ten-years': 'Midtown Manhattan, NY', [STAIRS]: 'Midtown Manhattan, NY', 'counter-portraits': 'Midtown Manhattan, NY', 'check-ins': 'Playa Vista, CA', 'sunsets-in-venice': 'Venice, CA' };
 export const SHARED = { in: 'still-lifes', at: 'for-the-eye', pairs: { 2: 8, 3: 7, 4: 4, 5: 5, 6: 3, 7: 6, 8: 2, 9: 1 } };
 
 export const itemsOf = slug => slug === TREES ? treeItems : singles.find(s => s.slug === slug)?.items;
