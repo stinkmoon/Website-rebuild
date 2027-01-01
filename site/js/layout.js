@@ -27,7 +27,7 @@ export const itemsOf = slug => slug === TREES ? treeItems : singles.find(s => s.
 export const nameOf = slug => slug === STAIRS ? stairs : slug === TREES ? trees : daily[slug] ? { name: daily[slug].name, count: daily[slug].dates.length } : slug === portraits.slug ? portraits : { name: singles.find(s => s.slug === slug).name, count: itemsOf(slug).length };
 
 // The years a series covers, as [first, last]. 10 Years is still going, so it has no last year.
-function years(slug) {
+export function years(slug) {
   if (slug === 'ten-years') return [+daily[slug].dates[0].slice(0, 4), Infinity];
   if (slug === 'counter-portraits') return [2017, 2021];
   if (slug === STAIRS) return [2021, 2021]; if (slug === TREES) return trees.years;

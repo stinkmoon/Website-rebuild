@@ -16,7 +16,7 @@ Files are in `site/`.
 | The order inside a gallery on the wall, or the color behind an opened picture | `js/hang.js` |
 | The rows on a series page | `ROWS` in `js/pages.js` |
 | Colors, type, spacing | `css/site.css`, following [DESIGN.md](../DESIGN.md) |
-| The small pictures in the Index | `css/thumbs.css`, written from the picture list |
+| The small pictures in the Index | `pic()` in `js/index-view.js`, from the sheets in `js/tiles.js`; if a sheet gets another width, change `WIDE` there. `css/thumbs.css` is for the plain list that visitors without scripts see |
 | The opening, top bar, About | `index.html`. The liveBooks block depends on some of its exact text: see [HOW-IT-RUNS.md](HOW-IT-RUNS.md). How About moves is in `js/about.js`, which goes by the order of its sentences |
 | The front page's title and description for Google | `FRONT` in `js/main.js`, **and** the same words on the Home page in liveBooks. The titles of the galleries on the wall, About and the Index are in `js/main.js` too; their one shared description is in `index.html` |
 | The title and description of a series page for Google | `title` and `about` in `gdSeries`, at the top of `index.html`. See "Words for Google" below |
@@ -27,7 +27,7 @@ Files are in `site/`.
 ### A title, caption or date
 
 - `js/data.js`: `title`, `lines` (the caption), `year` and `place`. The year usually stands in the caption too. The eight For the Eye pictures stand in this file twice.
-- `index.html`: the picture's row in the list, which the Index reads. It has the title, the place, and the year twice (`data-year` and the `y` cell).
+- `index.html`: the picture's row in the plain list, for visitors without scripts. The Index itself reads `js/data.js`. The row has the title, the place, and the year twice (`data-year` and the `y` cell).
 - The opening names Blueberreyes and its year once more, in `index.html`.
 - Some For the Eye titles come up in Greg's sentences in `js/notes.js`. Don't reword those; ask Greg.
 
@@ -41,9 +41,9 @@ Google can keep a page as it stands before the scripts in `js/` have run, and th
 
 ### The order of the series
 
-`ORDER` in `js/layout.js` moves the wall, the Series list, the next-series links, the choice of series in the Index and the single pictures there. (The eight of For the Eye stay with Still lifes in the Index.) 10 Years stays first.
+`ORDER` in `js/layout.js` moves the wall, the Series list, the next-series links, and the order of the series in what Find finds in the Index. 10 Years stays first.
 
-The five long series at the foot of the Index are placed by hand: the three sections in `index.html`, and `makeStairs()` and `makeTrees()` in `js/index-view.js`, which put Steps of the Post Office after the first section and Good Trees last. The check compares only the three sections, so look at the foot of the Index. Then change the table in STATUS.
+The plain list for visitors without scripts is placed by hand in `index.html`: the three long sections at its foot, which the check compares. The three series under Numbers in the Index stand in `NUMBERED` in `js/index-view.js`. Then change the table in STATUS.
 
 ### A new statement
 
@@ -68,7 +68,7 @@ Greg's single line breaks (`\n`) show only on Good Trees, through the `good-tree
 | `braille.js` | The braille that turns into words on the For the Eye page |
 | `statement/` | The whole statement on the For the Eye page: braille that turns into print five lines at a time (`LINES` in `index.js`), and "Read aloud" (`aloud.js`). The recording and its word times are in `a/statement/`, asked for by name, which the check can't see. **If that statement ever changes, both must be made again,** or the button says "Could not play". The top of `aloud.js` says which voice it is and what the times mean; there is no script for making them here. `cells.js` has dots for the letters and for `, ; : . ’ —` only: a digit or any other sign gets none. The notices in `vendor/` stay word for word |
 | `about.js` | The About page while it is scrolled: the trails of light, and the one line that stays. `LINE` says which sentence that is. If the sentences on About ever change, look there |
-| `index-view.js`, `frame.js` | The Index and its small preview |
+| `index-view.js`, `find.js` | The Index, like the index of a book: by day, year, place, title and number. `find.js` says what Find looks through and how it reads what is typed. Close words stand in `ALSO`, words it leaves aside in `LEFT`. **`GREY` lists the pictures without colour by number:** change it when the order of a series in `js/data.js` changes |
 | `time.js`, `days.js` | Stepping through the days in 10 Years and Check Ins |
 | `stairs.js`, `dusk.js`, `trees.js` | Own motions of Steps of the Post Office, Sunsets in Venice, Good Trees. `dusk.js` also gives the page and the body the plain dark color, which Safari on iPhone shows behind the clock and its toolbar |
 | `open-sky.js` | The drifting sky behind the page of Removed Vantage Point and behind that gallery opened on the wall, and the color that runs through the words by David Lynch (`LYNCH` in `pages.js`). `AIR` has one sky for each row, or nothing for a row on white: if the rows of that series change (`ROWS` in `pages.js`), change `AIR` and the `ROWS` in this file with them. `wall.js` calls `hang()` each time it draws and says how much sky there is, so the sky comes and goes with every move; `given()` and `taken()` pass it between the page and the wall. `clock` keeps the top edge white on phones and tablets. `under()` gives the page the plain color of the sky, for the part behind Safari's toolbar that the drawing doesn't reach. The MIT notice in it stays word for word |
